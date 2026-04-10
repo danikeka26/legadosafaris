@@ -44,6 +44,8 @@ export const Route = createRootRoute({
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "LegadoSafaris" },
       { name: "twitter:description", content: "Explore the heart of Tanzania with curated safari packages, wildlife adventures, and cultural experiences." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/aqxLEbup2ZVlniaBNlYh5adtCGs1/social-images/social-1775849252065-logo.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/aqxLEbup2ZVlniaBNlYh5adtCGs1/social-images/social-1775849252065-logo.webp" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
