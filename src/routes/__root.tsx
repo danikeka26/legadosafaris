@@ -1,4 +1,8 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { AuthProvider } from "@/hooks/useAuth";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 
@@ -32,23 +36,17 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "LegadoSafaris" },
-      { name: "description", content: "This is a travel website that offers safari tour planning and travel services, helping users book wildlife adventures, guided trips, and holiday packages" },
-      { name: "author", content: "Lovable" },
+      { name: "description", content: "Explore the heart of Tanzania with curated safari packages, wildlife adventures, and cultural experiences." },
+      { name: "author", content: "LegadoSafaris" },
       { property: "og:title", content: "LegadoSafaris" },
-      { property: "og:description", content: "This is a travel website that offers safari tour planning and travel services, helping users book wildlife adventures, guided trips, and holiday packages" },
+      { property: "og:description", content: "Explore the heart of Tanzania with curated safari packages, wildlife adventures, and cultural experiences." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "LegadoSafaris" },
-      { name: "twitter:description", content: "This is a travel website that offers safari tour planning and travel services, helping users book wildlife adventures, guided trips, and holiday packages" },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/aqxLEbup2ZVlniaBNlYh5adtCGs1/social-images/social-1775840735643-file_0000000062c4722f811373aa334c013e.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/aqxLEbup2ZVlniaBNlYh5adtCGs1/social-images/social-1775840735643-file_0000000062c4722f811373aa334c013e.webp" },
+      { name: "twitter:description", content: "Explore the heart of Tanzania with curated safari packages, wildlife adventures, and cultural experiences." },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "stylesheet", href: appCss },
     ],
   }),
   shellComponent: RootShell,
@@ -71,5 +69,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  return <Outlet />;
+  return (
+    <AuthProvider>
+      <Navbar />
+      <Outlet />
+      <Footer />
+      <Toaster position="top-right" richColors />
+    </AuthProvider>
+  );
 }
