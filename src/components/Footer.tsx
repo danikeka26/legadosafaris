@@ -37,9 +37,9 @@ const Footer = () => (
         <div>
           <h4 className="font-semibold mb-3">Contact</h4>
           <div className="flex flex-col gap-2 text-sm opacity-80">
-            <div className="flex items-center gap-2"><Mail className="h-4 w-4" /> info@legadosafaris.com</div>
-            <div className="flex items-center gap-2"><Phone className="h-4 w-4" /> +255 123 456 789</div>
-            <div className="flex items-center gap-2"><MapPin className="h-4 w-4" /> Arusha, Tanzania</div>
+            <div className="flex items-center gap-2"><Mail className="h-4 w-4" /><span>info@legadosafaris.com</span></div>
+            <div className="flex items-center gap-2"><Phone className="h-4 w-4" /><span>+255 123 456 789</span></div>
+            <div className="flex items-center gap-2"><MapPin className="h-4 w-4" /><span>Arusha, Tanzania</span></div>
           </div>
         </div>
       </div>
