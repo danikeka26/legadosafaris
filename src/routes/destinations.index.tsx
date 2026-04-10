@@ -13,7 +13,7 @@ const allDestinations = [
   { name: "Lake Manyara National Park", slug: "lake-manyara-national-park", image: "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=600&h=400&fit=crop", desc: "Compact park known for tree-climbing lions, flamingo-filled lakes, and lush groundwater forests.", category: "National Park", highlights: ["Tree-climbing Lions", "Flamingos", "Night Safari"] },
 ];
 
-export const Route = createFileRoute("/destinations")({
+export const Route = createFileRoute("/destinations/")({
   component: DestinationsPage,
   head: () => ({
     meta: [
