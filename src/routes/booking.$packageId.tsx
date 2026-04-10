@@ -58,8 +58,9 @@ function BookingPage() {
     setLoading(true);
     setFormError("");
     try {
+      if (!user) { setFormError("Please sign in to book."); setLoading(false); return; }
       const { error } = await supabase.from("bookings").insert([{
-        user_id: user?.id || null,
+        user_id: user.id,
         package_id: null,
         full_name: form.fullName.trim(),
         email: form.email.trim(),
