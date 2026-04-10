@@ -37,9 +37,8 @@ const Navbar = () => {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/95 backdrop-blur-md shadow-md" : "bg-transparent"}`}>
       <div className="container mx-auto flex items-center justify-between px-4 py-3">
-        <Link to="/" className="text-2xl font-bold font-[var(--font-display)]">
-          <span className="text-gradient-safari">Legado</span>
-          <span className={scrolled ? "text-foreground" : "text-primary-foreground"}>Safaris</span>
+        <Link to="/" className="flex items-center gap-2">
+          <img src="/logo.png" alt="LegadoSafaris" className="h-10 w-auto" />
         </Link>
 
         {/* Desktop nav */}
