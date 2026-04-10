@@ -6,7 +6,12 @@ const Footer = () => (
     <div className="container mx-auto px-4 py-12">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
         <div>
-          <img src="/logo.png" alt="LegadoSafaris" className="h-10 w-auto mb-2" />
+          <div className="flex items-center gap-2 mb-4">
+            <img src="/logo.png" alt="LegadoSafaris" className="h-10 w-auto" />
+            <h3 className="text-xl font-bold font-[var(--font-display)]">
+              <span className="text-gradient-safari">Legado</span>Safaris
+            </h3>
+          </div>
           <p className="text-sm opacity-80">
             Crafting unforgettable safari adventures in Tanzania since 2010.
           </p>
