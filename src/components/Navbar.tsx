@@ -39,6 +39,10 @@ const Navbar = () => {
       <div className="container mx-auto flex items-center justify-between px-4 py-3">
         <Link to="/" className="flex items-center gap-2">
           <img src="/logo.png" alt="LegadoSafaris" className="h-10 w-auto" />
+          <span className="text-2xl font-bold font-[var(--font-display)]">
+            <span className="text-gradient-safari">Legado</span>
+            <span className={scrolled ? "text-foreground" : "text-primary-foreground"}>Safaris</span>
+          </span>
         </Link>
 
         {/* Desktop nav */}

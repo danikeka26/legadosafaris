@@ -6,7 +6,12 @@ const Footer = () => (
     <div className="container mx-auto px-4 py-12">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
         <div>
-          <img src="/logo.png" alt="LegadoSafaris" className="h-10 w-auto mb-2" />
+          <div className="flex items-center gap-2 mb-4">
+            <img src="/logo.png" alt="LegadoSafaris" className="h-10 w-auto" />
+            <h3 className="text-xl font-bold font-[var(--font-display)]">
+              <span className="text-gradient-safari">Legado</span>Safaris
+            </h3>
+          </div>
           <p className="text-sm opacity-80">
             Crafting unforgettable safari adventures in Tanzania since 2010.
           </p>
@@ -32,9 +37,9 @@ const Footer = () => (
         <div>
           <h4 className="font-semibold mb-3">Contact</h4>
           <div className="flex flex-col gap-2 text-sm opacity-80">
-            <div className="flex items-center gap-2"><Mail className="h-4 w-4" /> info@legadosafaris.com</div>
-            <div className="flex items-center gap-2"><Phone className="h-4 w-4" /> +255 123 456 789</div>
-            <div className="flex items-center gap-2"><MapPin className="h-4 w-4" /> Arusha, Tanzania</div>
+            <div className="flex items-center gap-2"><Mail className="h-4 w-4" /><span>info@legadosafaris.com</span></div>
+            <div className="flex items-center gap-2"><Phone className="h-4 w-4" /><span>+255 123 456 789</span></div>
+            <div className="flex items-center gap-2"><MapPin className="h-4 w-4" /><span>Arusha, Tanzania</span></div>
           </div>
         </div>
       </div>
