@@ -5,10 +5,12 @@ import { Input } from "@/components/ui/input";
 import { Send } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { useLocale } from "@/hooks/useLocale";
 
 const NewsletterSection = () => {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
+  const { t } = useLocale();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,7 +28,7 @@ const NewsletterSection = () => {
   };
 
   return (
-    <section className="py-20 bg-safari-gradient">
+    <section className="py-20 bg-safari-gradient" aria-labelledby="newsletter-heading">
       <div className="container mx-auto px-4 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -34,21 +36,22 @@ const NewsletterSection = () => {
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4 font-[var(--font-display)]">Stay Updated</h2>
+          <h2 id="newsletter-heading" className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4 font-[var(--font-display)]">{t("news.title")}</h2>
           <p className="text-primary-foreground/80 mb-8 max-w-md mx-auto">
-            Get the latest travel tips, exclusive deals, and Tanzania adventure guides.
+            {t("news.desc")}
           </p>
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" aria-label="Newsletter signup">
             <Input
               type="email"
-              placeholder="Enter your email"
+              placeholder={t("news.placeholder")}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="bg-primary-foreground/20 border-primary-foreground/30 text-primary-foreground placeholder:text-primary-foreground/50"
               required
+              aria-label="Email address"
             />
             <Button type="submit" disabled={loading} variant="secondary" className="shrink-0">
-              <Send className="h-4 w-4 mr-2" /> Subscribe
+              <Send className="h-4 w-4 mr-2" aria-hidden="true" /> {t("news.cta")}
             </Button>
           </form>
         </motion.div>

@@ -1,5 +1,6 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/hooks/useAuth";
+import { LocaleProvider } from "@/hooks/useLocale";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Toaster } from "sonner";
@@ -72,11 +73,13 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   return (
-    <AuthProvider>
-      <Navbar />
-      <Outlet />
-      <Footer />
-      <Toaster position="top-right" richColors />
-    </AuthProvider>
+    <LocaleProvider>
+      <AuthProvider>
+        <Navbar />
+        <Outlet />
+        <Footer />
+        <Toaster position="top-right" richColors />
+      </AuthProvider>
+    </LocaleProvider>
   );
 }
