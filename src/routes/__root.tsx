@@ -73,11 +73,13 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   return (
-    <AuthProvider>
-      <Navbar />
-      <Outlet />
-      <Footer />
-      <Toaster position="top-right" richColors />
-    </AuthProvider>
+    <LocaleProvider>
+      <AuthProvider>
+        <Navbar />
+        <Outlet />
+        <Footer />
+        <Toaster position="top-right" richColors />
+      </AuthProvider>
+    </LocaleProvider>
   );
 }
