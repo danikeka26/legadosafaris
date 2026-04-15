@@ -1,4 +1,4 @@
-```import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, X, LogOut, Shield, Globe, DollarSign } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";

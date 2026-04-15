@@ -1,4 +1,4 @@
-```import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 
 export type Language = "en" | "de" | "fr" | "sw";
 export type Currency = "USD" | "EUR" | "GBP" | "TZS";
