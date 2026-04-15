@@ -8,7 +8,7 @@ import { ChevronDown, VolumeX, Volume2 } from "lucide-react";
 import { useLocale } from "@/hooks/useLocale";
 
 // Safari wildlife video — pixabay free license
-const heroVideo = "https://cdn.pixabay.com/video/2020/05/25/39831-424930953_large.mp4";
+const heroVideo = "https://pixabay.com/videos/download/video-338442_medium.mp4";
 // Fast-loading poster — shown immediately, fades out as video loads
 const heroPoster = "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1920&h=1080&fit=crop&q=80";
 
