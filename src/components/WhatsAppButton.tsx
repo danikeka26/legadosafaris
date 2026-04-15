@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { useLocale } from "@/hooks/useLocale";
 
 // 🔧 UPDATE: Replace with your actual WhatsApp business number (no +, no spaces)
-const WHATSAPP_NUMBER = "255123456789";
+const WHATSAPP_NUMBER = "255613127329";
 
 const WhatsAppSVG = ({ className }: { className?: string }) => (
   <svg
