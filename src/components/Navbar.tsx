@@ -44,7 +44,7 @@ function useClickOutside(ref: React.RefObject<HTMLElement>, handler: () => void)
 
 const Navbar = () => {
   const { t, language, currency, setLanguage, setCurrency } = useLocale();
-  const { user, signOut } = useAuth();
+  const { user, logout: signOut } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [localeOpen, setLocaleOpen] = useState(false);
   const localeRef = useRef<HTMLDivElement>(null!);
