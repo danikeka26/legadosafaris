@@ -42,7 +42,7 @@ const Footer = () => {
             <h4 className="font-semibold mb-3">{t("footer.contact")}</h4>
             <address className="flex flex-col gap-2 text-sm opacity-80 not-italic">
               <div className="flex items-center gap-2"><Mail className="h-4 w-4" aria-hidden="true" /><a href="mailto:info@legadosafaris.com" className="hover:opacity-100">info@legadosafaris.com</a></div>
-              <div className="flex items-center gap-2"><Phone className="h-4 w-4" aria-hidden="true" /><a href="tel:+255123456789" className="hover:opacity-100">+255 123 456 789</a></div>
+              <div className="flex items-center gap-2"><Phone className="h-4 w-4" aria-hidden="true" /><a href="tel:+255613127329" className="hover:opacity-100">+255 613 127 329</a></div>
               <div className="flex items-center gap-2"><MapPin className="h-4 w-4" aria-hidden="true" /><span>Arusha, Tanzania</span></div>
             </address>
           </div>
