@@ -25,6 +25,14 @@ const navLinks = [
   { key: "nav.contact", to: "/contact" },
 ];
 
+// Flag emoji per language
+const languageFlags: Record<Language, string> = {
+  en: "🇬🇧", de: "🇩🇪", fr: "🇫🇷", sw: "🇹🇿", es: "🇪🇸", it: "🇮🇹",
+  nl: "🇳🇱", pt: "🇵🇹", pl: "🇵🇱", zh: "🇨🇳", ja: "🇯🇵", ko: "🇰🇷",
+  ar: "🇸🇦", ru: "🇷🇺", sv: "🇸🇪", da: "🇩🇰", no: "🇳🇴", fi: "🇫🇮",
+  cs: "🇨🇿", hu: "🇭🇺",
+};
+
 function useClickOutside(ref: React.RefObject<HTMLElement>, handler: () => void) {
   useEffect(() => {
     const listener = (e: MouseEvent | TouchEvent) => {
@@ -42,7 +50,7 @@ function useClickOutside(ref: React.RefObject<HTMLElement>, handler: () => void)
 
 const Navbar = () => {
   const { t, language, currency, setLanguage, setCurrency } = useLocale();
-  const { user, signOut } = useAuth();
+  const { user, isAdmin, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [localeOpen, setLocaleOpen] = useState(false);
   const localeRef = useRef<HTMLDivElement>(null!);
@@ -57,7 +65,6 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Skip to main content — accessibility */}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[200] focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:text-sm focus:font-medium focus:shadow-lg"
@@ -77,7 +84,7 @@ const Navbar = () => {
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-18 flex items-center justify-between"
           aria-label="Main navigation"
         >
-          {/* Logo */}
+          {/* Logo — larger */}
           <Link
             to="/"
             className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
@@ -86,9 +93,9 @@ const Navbar = () => {
             <img
               src="/logo.png"
               alt="LegadoSafaris"
-              className="h-9 w-auto"
-              width={120}
-              height={36}
+              className="h-12 md:h-14 w-auto"
+              width={160}
+              height={56}
               loading="eager"
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).style.display = "none";
@@ -119,9 +126,9 @@ const Navbar = () => {
             ))}
           </ul>
 
-          {/* Right side: locale picker + auth */}
+          {/* Right side: flag locale picker + auth */}
           <div className="flex items-center gap-2">
-            {/* ── Locale Picker (desktop) ── */}
+            {/* ── Flag Locale Picker (desktop) ── */}
             <div className="relative hidden md:block" ref={localeRef}>
               <button
                 onClick={() => setLocaleOpen((v) => !v)}
@@ -134,8 +141,8 @@ const Navbar = () => {
                 aria-haspopup="dialog"
                 aria-label={`Language: ${languageNames[language]}. Currency: ${currency}. Click to change`}
               >
-                <Globe className="h-4 w-4" aria-hidden="true" />
-                <span>{languageNames[language]}</span>
+                <span className="text-lg leading-none" aria-hidden="true">{languageFlags[language]}</span>
+                <span className="hidden sm:inline">{languageNames[language]}</span>
                 <span className="text-xs opacity-60">/ {currency}</span>
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform ${localeOpen ? "rotate-180" : ""}`} aria-hidden="true" />
               </button>
@@ -165,13 +172,14 @@ const Navbar = () => {
                                   setLanguage(lang as Language);
                                   setLocaleOpen(false);
                                 }}
-                                className={`w-full text-left text-sm px-2 py-1 rounded-md transition-colors flex items-center justify-between gap-1 ${
+                                className={`w-full text-left text-sm px-2 py-1 rounded-md transition-colors flex items-center gap-2 ${
                                   language === lang
                                     ? "bg-primary/10 text-primary font-medium"
                                     : "hover:bg-accent text-foreground/80"
                                 }`}
                               >
-                                {languageNames[lang as Language]}
+                                <span className="text-base leading-none">{languageFlags[lang as Language]}</span>
+                                <span className="flex-1">{languageNames[lang as Language]}</span>
                                 {language === lang && (
                                   <span className="text-primary text-xs font-bold" aria-hidden="true">✓</span>
                                 )}
@@ -225,7 +233,7 @@ const Navbar = () => {
             <div className="hidden md:flex items-center gap-2">
               {user ? (
                 <>
-                  {user.user_metadata?.role === "admin" && (
+                  {isAdmin && (
                     <Link
                       to="/admin"
                       className={`text-sm px-3 py-1.5 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary min-h-[36px] flex items-center ${
@@ -247,7 +255,7 @@ const Navbar = () => {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => signOut()}
+                    onClick={() => logout()}
                     className="min-h-[36px] text-sm"
                   >
                     {t("nav.signOut")}
@@ -292,7 +300,6 @@ const Navbar = () => {
             aria-label="Mobile navigation"
           >
             <div className="px-4 py-4 space-y-1 max-h-[80vh] overflow-y-auto">
-              {/* Nav links */}
               {navLinks.map(({ key, to }) => (
                 <Link
                   key={key}
@@ -306,7 +313,7 @@ const Navbar = () => {
               ))}
 
               <div className="border-t border-border/40 my-3 pt-3 space-y-3">
-                {/* Mobile Language selector */}
+                {/* Mobile Language selector with flags */}
                 <div>
                   <label htmlFor="mobile-lang" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 px-1">
                     Language
@@ -321,7 +328,7 @@ const Navbar = () => {
                     {Object.entries(languageGroups).map(([group, langs]) => (
                       <optgroup key={group} label={group}>
                         {langs.map((lang) => (
-                          <option key={lang} value={lang}>{languageNames[lang as Language]}</option>
+                          <option key={lang} value={lang}>{languageFlags[lang as Language]} {languageNames[lang as Language]}</option>
                         ))}
                       </optgroup>
                     ))}
@@ -353,7 +360,7 @@ const Navbar = () => {
                 {/* Mobile auth */}
                 {user ? (
                   <div className="space-y-1">
-                    {user.user_metadata?.role === "admin" && (
+                    {isAdmin && (
                       <Link
                         to="/admin"
                         onClick={() => setMobileOpen(false)}
@@ -371,7 +378,7 @@ const Navbar = () => {
                       {t("nav.myBookings")}
                     </Link>
                     <button
-                      onClick={() => { signOut(); setMobileOpen(false); }}
+                      onClick={() => { logout(); setMobileOpen(false); }}
                       className="flex items-center w-full text-base font-medium text-destructive hover:bg-destructive/10 px-3 py-2.5 rounded-lg transition-colors min-h-[44px]"
                     >
                       {t("nav.signOut")}

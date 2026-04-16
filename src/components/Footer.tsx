@@ -136,12 +136,12 @@ const Footer = () => {
             © {year} LegadoSafaris. {t("footer.rights")}
           </p>
           <div className="flex gap-5">
-            <Link to="/privacy" className="text-stone-500 hover:text-stone-300 text-xs transition-colors">
+            <a href="/privacy" className="text-stone-500 hover:text-stone-300 text-xs transition-colors">
               {t("footer.privacy")}
-            </Link>
-            <Link to="/terms" className="text-stone-500 hover:text-stone-300 text-xs transition-colors">
+            </a>
+            <a href="/terms" className="text-stone-500 hover:text-stone-300 text-xs transition-colors">
               {t("footer.terms")}
-            </Link>
+            </a>
           </div>
         </div>
       </div>

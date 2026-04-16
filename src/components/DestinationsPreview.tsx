@@ -6,7 +6,7 @@ import { useLocale } from "@/hooks/useLocale";
 
 const destinations = [
   {
-    id: "serengeti",
+    id: "serengeti-national-park",
     image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800&q=80&fit=crop",
     nameKey: "Serengeti National Park",
     regionKey: "Northern Tanzania",
@@ -16,7 +16,7 @@ const destinations = [
     bestMonths: "Jun–Oct",
   },
   {
-    id: "zanzibar",
+    id: "zanzibar-archipelago",
     image: "https://images.unsplash.com/photo-1504214208698-ea1916a2195a?w=800&q=80&fit=crop",
     nameKey: "Zanzibar",
     regionKey: "Zanzibar Archipelago",
@@ -26,7 +26,7 @@ const destinations = [
     bestMonths: "Jun–Oct",
   },
   {
-    id: "ngorongoro",
+    id: "ngorongoro-crater",
     image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&q=80&fit=crop",
     nameKey: "Ngorongoro Crater",
     regionKey: "Northern Tanzania",
@@ -36,7 +36,7 @@ const destinations = [
     bestMonths: "Year-round",
   },
   {
-    id: "kilimanjaro",
+    id: "mount-kilimanjaro",
     image: "https://images.unsplash.com/photo-1609198093458-45caab014420?w=800&q=80&fit=crop",
     nameKey: "Mount Kilimanjaro",
     regionKey: "Northern Tanzania",
@@ -75,7 +75,7 @@ const DestinationsPreview = () => {
           </motion.h2>
         </div>
 
-        {/* Grid */}
+        {/* Responsive grid with aspect-ratio images */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {destinations.map((dest, i) => (
             <motion.article
@@ -86,15 +86,14 @@ const DestinationsPreview = () => {
               transition={{ delay: i * 0.1 }}
               className="group rounded-2xl overflow-hidden bg-card border border-border shadow-sm hover:shadow-xl transition-all duration-300"
             >
-              {/* Image */}
-              <div className="relative h-52 overflow-hidden">
+              {/* Image with aspect-ratio for responsive layout */}
+              <div className="relative aspect-[4/3] overflow-hidden">
                 <img
                   src={dest.image}
-                  alt={dest.nameKey}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  alt={`${dest.nameKey} — safari destination in ${dest.regionKey}`}
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
-                  width={400}
-                  height={208}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                 {/* Rating badge */}
@@ -120,7 +119,7 @@ const DestinationsPreview = () => {
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {dest.highlightKeys.map((h) => (
-                      <span key={h} className="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full">
+                      <span key={h} className="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-800">
                         {h}
                       </span>
                     ))}
@@ -134,7 +133,8 @@ const DestinationsPreview = () => {
                 </div>
 
                 <Link
-                  to={`/destinations/${dest.id}`}
+                  to="/destinations/$slug"
+                  params={{ slug: dest.id }}
                   className="flex items-center justify-center w-full text-sm font-medium text-amber-600 hover:text-amber-700 border border-amber-200 hover:border-amber-400 hover:bg-amber-50 rounded-lg py-2 transition-colors"
                 >
                   {t("dest.explore")} →
