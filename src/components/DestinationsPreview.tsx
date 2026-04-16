@@ -1,55 +1,153 @@
-import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
-import { MapPin, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { MapPin, Clock, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/hooks/useLocale";
 
 const destinations = [
-  { name: "Serengeti National Park", image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=500&h=400&fit=crop", desc: "Witness the Great Migration across endless plains", slug: "serengeti-national-park" },
-  { name: "Ngorongoro Crater", image: "https://images.unsplash.com/photo-1741850820302-64d2d4b9370e?w=500&h=400&fit=crop", desc: "The world's largest intact volcanic caldera", slug: "ngorongoro-crater" },
-  { name: "Mount Kilimanjaro", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=400&fit=crop", desc: "Africa's highest peak and a climber's dream", slug: "mount-kilimanjaro" },
-  { name: "Zanzibar", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&h=400&fit=crop", desc: "Tropical paradise with turquoise waters", slug: "zanzibar-archipelago" },
-  { name: "Tarangire National Park", image: "https://images.unsplash.com/photo-1700221824708-012001e5ccb8?w=500&h=400&fit=crop", desc: "Ancient baobabs and elephant herds", slug: "tarangire-national-park" },
-  { name: "Lake Manyara", image: "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=500&h=400&fit=crop", desc: "Flamingos, tree-climbing lions and lush forests", slug: "lake-manyara-national-park" },
+  {
+    id: "serengeti",
+    image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800&q=80&fit=crop",
+    nameKey: "Serengeti National Park",
+    regionKey: "Northern Tanzania",
+    rating: 4.9,
+    reviewCount: 847,
+    highlightKeys: ["Great Migration", "Big Five", "Endless Plains"],
+    bestMonths: "Jun–Oct",
+  },
+  {
+    id: "zanzibar",
+    image: "https://images.unsplash.com/photo-1504214208698-ea1916a2195a?w=800&q=80&fit=crop",
+    nameKey: "Zanzibar",
+    regionKey: "Zanzibar Archipelago",
+    rating: 4.8,
+    reviewCount: 623,
+    highlightKeys: ["Turquoise Waters", "Stone Town", "Spice Tours"],
+    bestMonths: "Jun–Oct",
+  },
+  {
+    id: "ngorongoro",
+    image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&q=80&fit=crop",
+    nameKey: "Ngorongoro Crater",
+    regionKey: "Northern Tanzania",
+    rating: 4.9,
+    reviewCount: 512,
+    highlightKeys: ["Wildlife Density", "Caldera Views", "Black Rhino"],
+    bestMonths: "Year-round",
+  },
+  {
+    id: "kilimanjaro",
+    image: "https://images.unsplash.com/photo-1609198093458-45caab014420?w=800&q=80&fit=crop",
+    nameKey: "Mount Kilimanjaro",
+    regionKey: "Northern Tanzania",
+    rating: 4.8,
+    reviewCount: 389,
+    highlightKeys: ["Africa's Highest Peak", "Glaciers", "Multiple Routes"],
+    bestMonths: "Jan–Mar, Jun–Oct",
+  },
 ];
 
 const DestinationsPreview = () => {
   const { t } = useLocale();
 
   return (
-    <section className="py-20 bg-safari-sand" aria-labelledby="destinations-heading">
-      <div className="container mx-auto px-4">
+    <section className="py-20 bg-background" aria-labelledby="destinations-heading">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section header */}
         <div className="text-center mb-12">
-          <p className="text-primary font-medium uppercase tracking-wide mb-2">{t("dest.label")}</p>
-          <h2 id="destinations-heading" className="text-3xl md:text-4xl font-bold font-[var(--font-display)]">{t("dest.title")}</h2>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-amber-600 font-semibold text-sm uppercase tracking-widest mb-2"
+          >
+            {t("dest.label")}
+          </motion.p>
+          <motion.h2
+            id="destinations-heading"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-3xl sm:text-4xl font-bold text-foreground"
+          >
+            {t("dest.title")}
+          </motion.h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {destinations.map((d, i) => (
-            <motion.div
-              key={d.slug}
+
+        {/* Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {destinations.map((dest, i) => (
+            <motion.article
+              key={dest.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
               viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="group rounded-2xl overflow-hidden bg-card border border-border shadow-sm hover:shadow-xl transition-all duration-300"
             >
-              <Link to="/destinations/$slug" params={{ slug: d.slug }} className="group block rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow bg-card focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
-                <div className="relative h-56 overflow-hidden">
-                  <img src={d.image} alt={`${d.name} — ${d.desc}`} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
-                  <div className="absolute bottom-3 left-3 flex items-center gap-1 text-primary-foreground text-sm bg-foreground/40 backdrop-blur-sm px-2 py-1 rounded-full">
-                    <MapPin className="h-3 w-3" aria-hidden="true" /> <span>Tanzania</span>
+              {/* Image */}
+              <div className="relative h-52 overflow-hidden">
+                <img
+                  src={dest.image}
+                  alt={dest.nameKey}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                  width={400}
+                  height={208}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                {/* Rating badge */}
+                <div className="absolute top-3 right-3 flex items-center gap-1 bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-full">
+                  <Star className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden="true" />
+                  <span>{dest.rating}</span>
+                </div>
+                {/* Location */}
+                <div className="absolute bottom-3 left-3 flex items-center gap-1 text-white text-xs">
+                  <MapPin className="h-3 w-3" aria-hidden="true" />
+                  <span>{dest.regionKey}</span>
+                </div>
+              </div>
+
+              {/* Content */}
+              <div className="p-4">
+                <h3 className="font-bold text-foreground text-base mb-2">{dest.nameKey}</h3>
+
+                {/* Highlights */}
+                <div className="mb-3">
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+                    {t("dest.highlights")}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {dest.highlightKeys.map((h) => (
+                      <span key={h} className="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full">
+                        {h}
+                      </span>
+                    ))}
                   </div>
                 </div>
-                <div className="p-5">
-                  <h3 className="font-semibold text-lg mb-1 font-[var(--font-display)]">{d.name}</h3>
-                  <p className="text-muted-foreground text-sm">{d.desc}</p>
+
+                {/* Best time */}
+                <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-4">
+                  <Clock className="h-3 w-3" aria-hidden="true" />
+                  <span>{t("dest.bestTime")}: {dest.bestMonths}</span>
                 </div>
-              </Link>
-            </motion.div>
+
+                <Link
+                  to={`/destinations/${dest.id}`}
+                  className="flex items-center justify-center w-full text-sm font-medium text-amber-600 hover:text-amber-700 border border-amber-200 hover:border-amber-400 hover:bg-amber-50 rounded-lg py-2 transition-colors"
+                >
+                  {t("dest.explore")} →
+                </Link>
+              </div>
+            </motion.article>
           ))}
         </div>
+
+        {/* View all */}
         <div className="text-center mt-10">
           <Button asChild variant="outline" size="lg">
-            <Link to="/destinations">{t("dest.viewAll")} <ArrowRight className="h-4 w-4 ml-2" aria-hidden="true" /></Link>
+            <Link to="/destinations">{t("dest.viewAll")}</Link>
           </Button>
         </div>
       </div>
