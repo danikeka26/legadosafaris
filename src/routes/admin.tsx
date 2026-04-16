@@ -34,12 +34,31 @@ function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState<Tab>("bookings");
+  const [adminChecked, setAdminChecked] = useState(false);
 
+  // Wait for auth + admin role to fully resolve before redirecting
   useEffect(() => {
     if (authLoading) return;
+    // Give the isAdmin check a moment to resolve after auth loads
+    const timer = setTimeout(() => {
+      setAdminChecked(true);
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [authLoading]);
+
+  useEffect(() => {
+    if (!adminChecked) return;
+    if (!user) { navigate({ to: "/auth" }); return; }
     if (!isAdmin) { navigate({ to: "/" }); return; }
     fetchData();
-  }, [isAdmin, authLoading]);
+  }, [adminChecked, isAdmin, user]);
+
+  // Also fetch when isAdmin becomes true (even before timer)
+  useEffect(() => {
+    if (isAdmin && user && !adminChecked) {
+      setAdminChecked(true);
+    }
+  }, [isAdmin, user]);
 
   const fetchData = async () => {
     setLoading(true);
@@ -112,7 +131,18 @@ function AdminDashboard() {
     toast.success("Message deleted");
   };
 
-  if (authLoading) return <div className="flex items-center justify-center min-h-screen pt-20"><Loader className="h-8 w-8 animate-spin text-primary" /></div>;
+  // Show loading while auth or admin check is resolving
+  if (authLoading || !adminChecked) {
+    return (
+      <div className="flex items-center justify-center min-h-screen pt-20">
+        <div className="text-center">
+          <Loader className="h-8 w-8 animate-spin text-primary mx-auto mb-3" />
+          <p className="text-muted-foreground text-sm">Verifying admin access...</p>
+        </div>
+      </div>
+    );
+  }
+
   if (!isAdmin) return (
     <div className="flex flex-col items-center justify-center min-h-screen pt-20">
       <h2 className="text-2xl font-bold mb-4">Access Denied</h2>

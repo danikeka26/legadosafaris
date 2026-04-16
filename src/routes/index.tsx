@@ -3,6 +3,7 @@ import HeroSection from "@/components/HeroSection";
 import DestinationsPreview from "@/components/DestinationsPreview";
 import PackagesPreview from "@/components/PackagesPreview";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import YouTubeWildlifeSection from "@/components/YouTubeWildlifeSection";
 import NewsletterSection from "@/components/NewsletterSection";
 
 export const Route = createFileRoute("/")({
@@ -24,6 +25,7 @@ function Index() {
       <DestinationsPreview />
       <PackagesPreview />
       <TestimonialsSection />
+      <YouTubeWildlifeSection />
       <NewsletterSection />
     </>
   );

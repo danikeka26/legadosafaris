@@ -6,9 +6,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useLocale } from "@/hooks/useLocale";
 
 const packages = [
-  { name: "Serengeti Migration Safari", image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=500&h=400&fit=crop", days: 5, price: 2500, group: 8, rating: 4.9, slug: "serengeti-migration", id: "1" },
-  { name: "Kilimanjaro Summit Trek", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=400&fit=crop", days: 7, price: 3200, group: 10, rating: 4.8, slug: "kilimanjaro-summit", id: "2" },
-  { name: "Zanzibar Beach & Culture", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&h=400&fit=crop", days: 4, price: 1800, group: 12, rating: 4.7, slug: "zanzibar-beach", id: "3" },
+  { name: "Serengeti Migration Safari", image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&h=600&fit=crop", days: 5, price: 2500, group: 8, rating: 4.9, slug: "serengeti-migration", id: "1" },
+  { name: "Kilimanjaro Summit Trek", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop", days: 7, price: 3200, group: 10, rating: 4.8, slug: "kilimanjaro-summit", id: "2" },
+  { name: "Zanzibar Beach & Culture", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=600&fit=crop", days: 4, price: 1800, group: 12, rating: 4.7, slug: "zanzibar-beach", id: "3" },
 ];
 
 const PackagesPreview = () => {
@@ -16,7 +16,7 @@ const PackagesPreview = () => {
 
   return (
     <section className="py-20" aria-labelledby="packages-heading">
-      <div className="container mx-auto px-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <p className="text-primary font-medium uppercase tracking-wide mb-2">{t("pkg.label")}</p>
           <h2 id="packages-heading" className="text-3xl md:text-4xl font-bold font-[var(--font-display)]">{t("pkg.title")}</h2>
@@ -31,8 +31,15 @@ const PackagesPreview = () => {
               viewport={{ once: true }}
             >
               <Card className="overflow-hidden group hover:shadow-xl transition-shadow">
-                <div className="relative h-48 overflow-hidden">
-                  <img src={p.image} alt={`${p.name} — ${p.days} day safari package`} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
+                {/* Responsive aspect-ratio image */}
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <img
+                    src={p.image}
+                    alt={`${p.name} — ${p.days} day safari package`}
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
                   <div className="absolute top-3 right-3 bg-safari-gradient text-primary-foreground px-3 py-1 rounded-full text-sm font-semibold" aria-label={`Price: ${formatPrice(p.price)}`}>
                     {formatPrice(p.price)}
                   </div>
