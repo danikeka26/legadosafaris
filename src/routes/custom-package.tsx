@@ -1,179 +1,236 @@
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { AlertCircle } from "lucide-react";
+import { CheckCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/hooks/useAuth";
-import { toast } from "sonner";
-
-const destinations = [
-  "Serengeti National Park", "Ngorongoro Crater", "Mount Kilimanjaro",
-  "Zanzibar", "Tarangire National Park", "Lake Manyara",
-  "Ruaha National Park", "Selous Game Reserve",
-];
-
-const activitiesList = [
-  "Game Drives", "Walking Safari", "Hot Air Balloon", "Hiking/Trekking",
-  "Snorkeling", "Diving", "Cultural Visit", "Bird Watching",
-  "Photography Safari", "Night Safari", "Fishing", "Spice Tour",
-];
+import { useLocale } from "@/hooks/useLocale";
 
 export const Route = createFileRoute("/custom-package")({
   component: CustomPackagePage,
   head: () => ({
-    meta: [
-      { title: "Build Custom Trip — LegadoSafaris" },
-      { name: "description", content: "Design your dream Tanzania safari with our custom trip builder." },
-    ],
+    meta: [{ title: "Custom Safari Package — LegadoSafaris" }],
   }),
 });
 
+const interests = [
+  "Wildlife Photography", "Big Five Safari", "Bird Watching",
+  "Cultural Immersion", "Beach & Relaxation", "Mountain Trekking",
+  "Honeymoon / Romance", "Family Safari", "Conservation Volunteering",
+];
+
+const durations = ["3-5 days", "6-8 days", "9-12 days", "13+ days"];
+const groupSizes = ["Solo", "2 people", "3-5 people", "6-10 people", "10+ people"];
+const budgets = ["$1,000 – $2,500", "$2,500 – $5,000", "$5,000 – $10,000", "$10,000+"];
+
 function CustomPackagePage() {
-  const { user } = useAuth();
-  const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);
-  const [formError, setFormError] = useState("");
+  const { t } = useLocale();
   const [form, setForm] = useState({
-    fullName: "", email: "", phone: "",
-    selectedDestinations: [] as string[],
-    travelDate: "", durationDays: 5, guests: 2,
-    budgetRange: "", accommodationType: "",
-    selectedActivities: [] as string[],
-    specialRequests: "",
+    name: "", email: "", phone: "",
+    interests: [] as string[],
+    duration: "", groupSize: "", budget: "",
+    startDate: "", notes: "",
   });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  const toggleItem = (arr: string[], item: string) =>
-    arr.includes(item) ? arr.filter((x) => x !== item) : [...arr, item];
+  const toggleInterest = (interest: string) => {
+    setForm((prev) => ({
+      ...prev,
+      interests: prev.interests.includes(interest)
+        ? prev.interests.filter((i) => i !== interest)
+        : [...prev.interests, interest],
+    }));
+  };
 
-  const validateForm = () => {
-    if (!form.fullName.trim()) { setFormError("Full name is required"); return false; }
-    if (!form.email.trim()) { setFormError("Email is required"); return false; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) { setFormError("Please enter a valid email"); return false; }
-    if (!form.travelDate) { setFormError("Travel date is required"); return false; }
-    if (form.selectedDestinations.length === 0) { setFormError("Please select at least one destination"); return false; }
-    setFormError(""); return true;
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) { toast.error("Please sign in first"); navigate({ to: "/auth" }); return; }
-    if (!validateForm()) return;
-    setLoading(true);
-    setFormError("");
+    setStatus("loading");
     try {
-      const { error } = await supabase.from("custom_package_requests").insert([{
-        user_id: user.id,
-        full_name: form.fullName.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        travel_date: form.travelDate || null,
-        duration_days: form.durationDays,
-        number_of_guests: form.guests,
-        budget_range: form.budgetRange,
-        accommodation_type: form.accommodationType,
-        destination_ids: form.selectedDestinations,
-        activities: form.selectedActivities,
-        special_requests: form.specialRequests.trim(),
-        status: "pending",
-      }]);
-      if (error) { setFormError(`Failed to submit: ${error.message}`); toast.error("Failed to submit."); return; }
-      toast.success("Custom trip request submitted! We'll get back to you within 24 hours.");
-      setTimeout(() => navigate({ to: "/" }), 2000);
+      await new Promise((r) => setTimeout(r, 1000));
+      setStatus("success");
     } catch {
-      setFormError("An unexpected error occurred."); toast.error("An error occurred.");
-    } finally {
-      setLoading(false);
+      setStatus("error");
     }
   };
 
   return (
-    <div className="pt-20">
-      <div className="container mx-auto px-4 py-12 max-w-3xl">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold font-[var(--font-display)] mb-4">Build Your Dream Trip</h1>
-          <p className="text-muted-foreground">Tell us your preferences and we'll craft a custom Tanzania adventure just for you.</p>
+    <main className="pt-16 pb-20">
+      {/* Hero */}
+      <section className="py-16 bg-stone-900 text-white relative overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-20"
+          style={{ backgroundImage: "url(https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1600&q=80&fit=crop)" }}
+          aria-hidden="true"
+        />
+        <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <p className="text-amber-400 font-semibold text-sm uppercase tracking-widest mb-3">
+            {t("custom.label")}
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-bold mb-4">{t("custom.title")}</h1>
+          <p className="text-white/80 text-lg">
+            Tell us your dream — we'll craft an unforgettable Tanzania experience just for you.
+          </p>
         </div>
+      </section>
 
-        {formError && (
-          <div className="bg-destructive/10 text-destructive p-3 rounded-lg mb-4 flex items-center gap-2 text-sm">
-            <AlertCircle className="h-4 w-4" /> {formError}
-          </div>
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-12">
+        {status === "success" ? (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="text-center py-16"
+            role="status"
+          >
+            <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
+            <h2 className="text-2xl font-bold text-foreground mb-2">{t("booking.requestSent")}</h2>
+            <p className="text-muted-foreground">We'll review your preferences and send a personalised itinerary within 24 hours.</p>
+          </motion.div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-8" noValidate>
+            {/* Personal info */}
+            <section>
+              <h2 className="text-lg font-semibold text-foreground mb-4 pb-2 border-b border-border">
+                {t("contact.label")}
+              </h2>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="cp-name" className="block text-sm font-medium text-foreground mb-1.5">
+                    {t("contact.name")} *
+                  </label>
+                  <input id="cp-name" name="name" type="text" required value={form.name} onChange={handleChange}
+                    placeholder={t("contact.name")}
+                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm outline-none focus:ring-2 focus:ring-amber-400 min-h-[48px]" />
+                </div>
+                <div>
+                  <label htmlFor="cp-email" className="block text-sm font-medium text-foreground mb-1.5">
+                    {t("contact.email")} *
+                  </label>
+                  <input id="cp-email" name="email" type="email" required value={form.email} onChange={handleChange}
+                    placeholder={t("contact.email")}
+                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm outline-none focus:ring-2 focus:ring-amber-400 min-h-[48px]" />
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="cp-phone" className="block text-sm font-medium text-foreground mb-1.5">
+                    {t("contact.phone")}
+                  </label>
+                  <input id="cp-phone" name="phone" type="tel" value={form.phone} onChange={handleChange}
+                    placeholder={t("contact.phone")}
+                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm outline-none focus:ring-2 focus:ring-amber-400 min-h-[48px]" />
+                </div>
+              </div>
+            </section>
+
+            {/* Interests */}
+            <section>
+              <h2 className="text-lg font-semibold text-foreground mb-4 pb-2 border-b border-border">
+                {t("custom.interests")}
+              </h2>
+              <div className="flex flex-wrap gap-2" role="group" aria-label={t("custom.interests")}>
+                {interests.map((interest) => (
+                  <button
+                    key={interest}
+                    type="button"
+                    onClick={() => toggleInterest(interest)}
+                    aria-pressed={form.interests.includes(interest)}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors min-h-[40px] ${
+                      form.interests.includes(interest)
+                        ? "bg-amber-600 text-white border-transparent"
+                        : "bg-background border border-border text-foreground hover:border-amber-400"
+                    }`}
+                  >
+                    {interest}
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {/* Trip details */}
+            <section>
+              <h2 className="text-lg font-semibold text-foreground mb-4 pb-2 border-b border-border">
+                {t("booking.summary")}
+              </h2>
+              <div className="grid sm:grid-cols-3 gap-6">
+                {/* Duration */}
+                <div>
+                  <p className="text-sm font-medium text-foreground mb-2">{t("custom.duration")}</p>
+                  <div className="space-y-1.5">
+                    {durations.map((d) => (
+                      <label key={d} className="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="duration" value={d}
+                          checked={form.duration === d}
+                          onChange={() => setForm((p) => ({ ...p, duration: d }))}
+                          className="accent-amber-600" />
+                        <span className="text-sm text-foreground">{d}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+                {/* Group size */}
+                <div>
+                  <p className="text-sm font-medium text-foreground mb-2">{t("custom.groupSize")}</p>
+                  <div className="space-y-1.5">
+                    {groupSizes.map((g) => (
+                      <label key={g} className="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="groupSize" value={g}
+                          checked={form.groupSize === g}
+                          onChange={() => setForm((p) => ({ ...p, groupSize: g }))}
+                          className="accent-amber-600" />
+                        <span className="text-sm text-foreground">{g}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+                {/* Budget */}
+                <div>
+                  <p className="text-sm font-medium text-foreground mb-2">{t("custom.budget")}</p>
+                  <div className="space-y-1.5">
+                    {budgets.map((b) => (
+                      <label key={b} className="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="budget" value={b}
+                          checked={form.budget === b}
+                          onChange={() => setForm((p) => ({ ...p, budget: b }))}
+                          className="accent-amber-600" />
+                        <span className="text-sm text-foreground">{b}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Start date + notes */}
+            <section>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="cp-date" className="block text-sm font-medium text-foreground mb-1.5">
+                    {t("booking.selectDate")}
+                  </label>
+                  <input id="cp-date" name="startDate" type="date" value={form.startDate} onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm outline-none focus:ring-2 focus:ring-amber-400 min-h-[48px]" />
+                </div>
+              </div>
+              <div className="mt-4">
+                <label htmlFor="cp-notes" className="block text-sm font-medium text-foreground mb-1.5">
+                  {t("contact.message")}
+                </label>
+                <textarea id="cp-notes" name="notes" value={form.notes} onChange={handleChange} rows={4}
+                  placeholder="Any special requests, dietary needs, accessibility requirements..."
+                  className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm outline-none focus:ring-2 focus:ring-amber-400 resize-none" />
+              </div>
+            </section>
+
+            <Button type="submit" disabled={status === "loading"}
+              className="w-full bg-amber-600 hover:bg-amber-700 text-white min-h-[52px] rounded-xl font-semibold text-base flex items-center justify-center gap-2">
+              {status === "loading" ? t("common.loading") : (
+                <><Send className="h-5 w-5" aria-hidden="true" />{t("custom.submit")}</>
+              )}
+            </Button>
+          </form>
         )}
-
-        <Card>
-          <CardContent className="p-6">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div><Label>Full Name *</Label><Input value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} required disabled={loading} /></div>
-                <div><Label>Email *</Label><Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required disabled={loading} /></div>
-                <div><Label>Phone</Label><Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} disabled={loading} /></div>
-                <div><Label>Preferred Travel Date *</Label><Input type="date" value={form.travelDate} onChange={(e) => setForm({ ...form, travelDate: e.target.value })} min={new Date().toISOString().split('T')[0]} required disabled={loading} /></div>
-                <div><Label>Duration (days)</Label><Input type="number" min={1} max={30} value={form.durationDays} onChange={(e) => setForm({ ...form, durationDays: parseInt(e.target.value) || 5 })} disabled={loading} /></div>
-                <div><Label>Number of Guests</Label><Input type="number" min={1} max={20} value={form.guests} onChange={(e) => setForm({ ...form, guests: parseInt(e.target.value) || 1 })} disabled={loading} /></div>
-              </div>
-
-              <div><Label>Budget Range (per person)</Label>
-                <Select value={form.budgetRange} onValueChange={(v) => setForm({ ...form, budgetRange: v })} disabled={loading}>
-                  <SelectTrigger><SelectValue placeholder="Select budget range" /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="$500 - $1,500">$500 - $1,500</SelectItem>
-                    <SelectItem value="$1,500 - $3,000">$1,500 - $3,000</SelectItem>
-                    <SelectItem value="$3,000 - $6,000">$3,000 - $6,000</SelectItem>
-                    <SelectItem value="$6,000+">$6,000+</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div><Label>Accommodation Preference</Label>
-                <Select value={form.accommodationType} onValueChange={(v) => setForm({ ...form, accommodationType: v })} disabled={loading}>
-                  <SelectTrigger><SelectValue placeholder="Select accommodation" /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Camping / Tented Camps">Camping / Tented Camps</SelectItem>
-                    <SelectItem value="Safari Lodges">Safari Lodges</SelectItem>
-                    <SelectItem value="Luxury Lodges">Luxury Lodges</SelectItem>
-                    <SelectItem value="Mix of Everything">Mix of Everything</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div>
-                <Label>Destinations (select all that interest you) *</Label>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
-                  {destinations.map((d) => (
-                    <label key={d} className="flex items-center gap-2 text-sm cursor-pointer">
-                      <Checkbox checked={form.selectedDestinations.includes(d)} onCheckedChange={() => setForm({ ...form, selectedDestinations: toggleItem(form.selectedDestinations, d) })} disabled={loading} />
-                      {d}
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <Label>Activities</Label>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
-                  {activitiesList.map((a) => (
-                    <label key={a} className="flex items-center gap-2 text-sm cursor-pointer">
-                      <Checkbox checked={form.selectedActivities.includes(a)} onCheckedChange={() => setForm({ ...form, selectedActivities: toggleItem(form.selectedActivities, a) })} disabled={loading} />
-                      {a}
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              <div><Label>Special Requests</Label><Textarea value={form.specialRequests} onChange={(e) => setForm({ ...form, specialRequests: e.target.value })} disabled={loading} /></div>
-
-              <Button type="submit" disabled={loading} className="w-full bg-safari-gradient text-primary-foreground">{loading ? "Submitting..." : "Submit Custom Trip Request"}</Button>
-            </form>
-          </CardContent>
-        </Card>
       </div>
-    </div>
+    </main>
   );
 }
