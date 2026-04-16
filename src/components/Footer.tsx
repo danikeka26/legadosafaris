@@ -112,8 +112,8 @@ const Footer = () => {
               </li>
               <li>
                 <span className="block font-medium text-stone-300">{t("contact.phone.label")}</span>
-                <a href="tel:+255123456789" className="hover:text-amber-400 transition-colors">
-                  +255 123 456 789
+                <a href="tel:+255613127329" className="hover:text-amber-400 transition-colors">
+                  +255 613 127 329
                 </a>
               </li>
               <li>
