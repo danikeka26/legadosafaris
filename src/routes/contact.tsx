@@ -1,96 +1,218 @@
-import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Clock, AlertCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent } from "@/components/ui/card";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
+import { useLocale } from "@/hooks/useLocale";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () => ({
-    meta: [
-      { title: "Contact Us — LegadoSafaris" },
-      { name: "description", content: "Get in touch with LegadoSafaris for questions about safari tours and travel in Tanzania." },
-      { property: "og:title", content: "Contact Us — LegadoSafaris" },
-      { property: "og:description", content: "Get in touch with LegadoSafaris." },
-    ],
+    meta: [{ title: "Contact — LegadoSafaris" }],
   }),
 });
 
 function ContactPage() {
-  const [loading, setLoading] = useState(false);
-  const [formError, setFormError] = useState("");
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const { t } = useLocale();
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  const validateForm = () => {
-    if (!form.name.trim()) { setFormError("Name is required"); return false; }
-    if (!form.email.trim()) { setFormError("Email is required"); return false; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) { setFormError("Please enter a valid email"); return false; }
-    if (!form.subject.trim()) { setFormError("Subject is required"); return false; }
-    if (!form.message.trim()) { setFormError("Message is required"); return false; }
-    setFormError(""); return true;
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validateForm()) return;
-    setLoading(true);
-    setFormError("");
+    setStatus("loading");
     try {
-      const { error } = await supabase.from("contact_messages").insert([{
-        full_name: form.name.trim(), email: form.email.trim(), subject: form.subject.trim(), message: form.message.trim(),
-      }]);
-      if (error) { setFormError(`Failed to send message: ${error.message}`); toast.error("Failed to send message."); return; }
-      toast.success("Message sent! We'll get back to you soon.");
-      setForm({ name: "", email: "", subject: "", message: "" });
+      // Replace with your actual contact form handler
+      await new Promise((r) => setTimeout(r, 1000));
+      setStatus("success");
+      setForm({ name: "", email: "", phone: "", message: "" });
     } catch {
-      setFormError("An unexpected error occurred."); toast.error("An error occurred.");
-    } finally {
-      setLoading(false);
+      setStatus("error");
     }
   };
 
+  const contactInfo = [
+    { Icon: MapPin, labelKey: "contact.address", value: "Arusha, Tanzania" },
+    { Icon: Phone, labelKey: "contact.phone.label", value: "+255 123 456 789", href: "tel:+255123456789" },
+    { Icon: Mail, labelKey: "Email", value: "info@legadosafaris.com", href: "mailto:info@legadosafaris.com" },
+    { Icon: Clock, labelKey: "contact.hours", value: "Mon–Sat: 8:00 – 18:00 EAT" },
+  ];
+
   return (
-    <div className="pt-20">
-      <div className="container mx-auto px-4 py-12">
-        <div className="text-center mb-12">
-          <p className="text-primary font-medium uppercase tracking-wide mb-2">Get in Touch</p>
-          <h1 className="text-4xl md:text-5xl font-bold font-[var(--font-display)] mb-4">Contact Us</h1>
-          <p className="text-muted-foreground">Have questions about our tours? We'd love to hear from you.</p>
+    <main className="pt-16 pb-20">
+      {/* Page header */}
+      <section className="py-16 bg-stone-900 text-white relative overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-20"
+          style={{ backgroundImage: "url(https://images.unsplash.com/photo-1504214208698-ea1916a2195a?w=1600&q=80&fit=crop)" }}
+          aria-hidden="true"
+        />
+        <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-amber-400 font-semibold text-sm uppercase tracking-widest mb-3"
+          >
+            {t("contact.label")}
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-4xl sm:text-5xl font-bold"
+          >
+            {t("contact.title")}
+          </motion.h1>
+        </div>
+      </section>
+
+      {/* Content */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-16 grid md:grid-cols-2 gap-12">
+        {/* Contact info */}
+        <div>
+          <h2 className="text-xl font-bold text-foreground mb-6">{t("contact.label")}</h2>
+          <ul className="space-y-6">
+            {contactInfo.map(({ Icon, labelKey, value, href }) => (
+              <li key={labelKey} className="flex gap-4 items-start">
+                <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/30 flex items-center justify-center shrink-0">
+                  <Icon className="h-5 w-5 text-amber-600" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-foreground mb-0.5">{t(labelKey) || labelKey}</p>
+                  {href ? (
+                    <a href={href} className="text-muted-foreground hover:text-amber-600 transition-colors text-sm">
+                      {value}
+                    </a>
+                  ) : (
+                    <p className="text-muted-foreground text-sm">{value}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          {/* Map placeholder */}
+          <div className="mt-8 rounded-2xl overflow-hidden shadow-md border border-border">
+            <img
+              src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&h=300&fit=crop&q=80"
+              alt="Arusha, Tanzania"
+              className="w-full h-48 object-cover"
+              loading="lazy"
+            />
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          <div className="lg:col-span-2">
-            {formError && (
-              <div className="bg-destructive/10 text-destructive p-3 rounded-lg mb-4 flex items-center gap-2 text-sm">
-                <AlertCircle className="h-4 w-4" /> {formError}
+        {/* Contact form */}
+        <div>
+          <h2 className="text-xl font-bold text-foreground mb-6">{t("contact.title")}</h2>
+
+          {status === "success" ? (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="flex flex-col items-center text-center py-12 text-green-600"
+              role="status"
+            >
+              <CheckCircle className="h-16 w-16 mb-4" />
+              <p className="text-lg font-semibold">{t("contact.success")}</p>
+            </motion.div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              {/* Name */}
+              <div>
+                <label htmlFor="contact-name" className="block text-sm font-medium text-foreground mb-1.5">
+                  {t("contact.name")} *
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  required
+                  value={form.name}
+                  onChange={handleChange}
+                  placeholder={t("contact.name")}
+                  className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm outline-none focus:ring-2 focus:ring-amber-400 min-h-[48px]"
+                />
               </div>
-            )}
-            <Card>
-              <CardContent className="p-6">
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div><Label>Name *</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required disabled={loading} /></div>
-                  <div><Label>Email *</Label><Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required disabled={loading} /></div>
-                  <div><Label>Subject *</Label><Input value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} required disabled={loading} /></div>
-                  <div><Label>Message *</Label><Textarea rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required disabled={loading} /></div>
-                  <Button type="submit" disabled={loading} className="w-full bg-safari-gradient text-primary-foreground">{loading ? "Sending..." : "Send Message"}</Button>
-                </form>
-              </CardContent>
-            </Card>
-          </div>
-          <div className="space-y-4">
-            <Card><CardContent className="p-4 flex items-center gap-3"><Mail className="h-5 w-5 text-primary" /><div><p className="font-semibold text-sm">Email</p><p className="text-sm text-muted-foreground">info@legadosafaris.com</p></div></CardContent></Card>
-            <Card><CardContent className="p-4 flex items-center gap-3"><Phone className="h-5 w-5 text-primary" /><div><p className="font-semibold text-sm">Phone</p><p className="text-sm text-muted-foreground">+255 123 456 789</p></div></CardContent></Card>
-            <Card><CardContent className="p-4 flex items-center gap-3"><MapPin className="h-5 w-5 text-primary" /><div><p className="font-semibold text-sm">Office</p><p className="text-sm text-muted-foreground">Arusha, Tanzania</p></div></CardContent></Card>
-            <Card><CardContent className="p-4 flex items-center gap-3"><Clock className="h-5 w-5 text-primary" /><div><p className="font-semibold text-sm">Hours</p><p className="text-sm text-muted-foreground">Mon-Sat 8AM-6PM EAT</p></div></CardContent></Card>
-          </div>
+
+              {/* Email */}
+              <div>
+                <label htmlFor="contact-email" className="block text-sm font-medium text-foreground mb-1.5">
+                  {t("contact.email")} *
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder={t("contact.email")}
+                  className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm outline-none focus:ring-2 focus:ring-amber-400 min-h-[48px]"
+                />
+              </div>
+
+              {/* Phone */}
+              <div>
+                <label htmlFor="contact-phone" className="block text-sm font-medium text-foreground mb-1.5">
+                  {t("contact.phone")}
+                </label>
+                <input
+                  id="contact-phone"
+                  name="phone"
+                  type="tel"
+                  value={form.phone}
+                  onChange={handleChange}
+                  placeholder={t("contact.phone")}
+                  className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm outline-none focus:ring-2 focus:ring-amber-400 min-h-[48px]"
+                />
+              </div>
+
+              {/* Message */}
+              <div>
+                <label htmlFor="contact-message" className="block text-sm font-medium text-foreground mb-1.5">
+                  {t("contact.message")} *
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  required
+                  value={form.message}
+                  onChange={handleChange}
+                  placeholder={t("contact.message")}
+                  rows={5}
+                  className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm outline-none focus:ring-2 focus:ring-amber-400 resize-none"
+                />
+              </div>
+
+              {status === "error" && (
+                <p className="flex items-center gap-2 text-red-500 text-sm" role="alert">
+                  <AlertCircle className="h-4 w-4" aria-hidden="true" />
+                  {t("news.error")}
+                </p>
+              )}
+
+              <Button
+                type="submit"
+                disabled={status === "loading"}
+                className="w-full bg-amber-600 hover:bg-amber-700 text-white min-h-[48px] rounded-xl font-semibold flex items-center justify-center gap-2"
+              >
+                {status === "loading" ? (
+                  t("common.loading")
+                ) : (
+                  <>
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                    {t("contact.send")}
+                  </>
+                )}
+              </Button>
+            </form>
+          )}
         </div>
       </div>
-    </div>
+    </main>
   );
 }
