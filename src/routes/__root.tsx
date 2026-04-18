@@ -5,6 +5,7 @@ import { LocaleProvider, useLocale } from "@/hooks/useLocale";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import SmoothScroll from "@/components/cinema/SmoothScroll";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
@@ -101,6 +102,7 @@ function InnerRoot() {
       >
         Skip to main content
       </a>
+      <SmoothScroll />
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <Outlet />
