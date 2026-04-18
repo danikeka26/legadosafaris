@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useLocale } from "@/hooks/useLocale";
-import { Facebook, Instagram, Youtube, Twitter } from "lucide-react";
+import { Facebook, Instagram, Youtube, Twitter, MapPin, Phone, Mail, Clock } from "lucide-react";
 
 const Footer = () => {
   const { t } = useLocale();
@@ -15,32 +15,36 @@ const Footer = () => {
   ];
 
   const adventures = [
-    { label: "Serengeti Safari", to: "/destinations/serengeti" },
-    { label: "Kilimanjaro Trek", to: "/destinations/kilimanjaro" },
-    { label: "Zanzibar Beach", to: "/destinations/zanzibar" },
-    { label: "Ngorongoro Crater", to: "/destinations/ngorongoro" },
-    { label: "Tarangire National Park", to: "/destinations/tarangire" },
+    { label: "Serengeti Safari", to: "/destinations/serengeti-national-park" },
+    { label: "Kilimanjaro Trek", to: "/destinations/mount-kilimanjaro" },
+    { label: "Zanzibar Beach", to: "/destinations/zanzibar-archipelago" },
+    { label: "Ngorongoro Crater", to: "/destinations/ngorongoro-crater" },
   ];
 
   return (
-    <footer className="bg-stone-900 text-stone-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer className="relative cinema-section overflow-hidden" role="contentinfo">
+      {/* Top gradient line */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cinema-gold/40 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-0 bg-cinema-night" aria-hidden="true" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link to="/" className="flex items-center gap-2 mb-4">
+            <Link to="/" className="flex items-center gap-2 mb-5" aria-label="LegadoSafaris home">
               <img
                 src="/logo.png"
                 alt="LegadoSafaris"
-                className="h-10 w-auto"
+                className="h-12 w-auto"
                 onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
               />
-              <span className="font-bold text-xl text-white">Legado<span className="text-amber-400">Safaris</span></span>
+              <span className="font-bold text-2xl text-white text-editorial">
+                Legado<span className="text-cinema-gold italic">Safaris</span>
+              </span>
             </Link>
-            <p className="text-stone-400 text-sm leading-relaxed mb-5">
+            <p className="text-white/60 text-sm leading-relaxed mb-6 font-light">
               {t("footer.tagline")}
             </p>
-            {/* Social icons */}
             <div className="flex gap-3" aria-label={t("footer.followUs")}>
               {[
                 { Icon: Facebook, href: "https://facebook.com", label: "Facebook" },
@@ -54,7 +58,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-9 h-9 flex items-center justify-center rounded-full bg-stone-800 hover:bg-amber-500 hover:text-white text-stone-400 transition-colors"
+                  className="w-10 h-10 flex items-center justify-center rounded-full glass-panel text-white/70 hover:text-cinema-gold hover:scale-110 transition-all focus-ring-cinema"
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -64,15 +68,15 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">
+            <h3 className="text-cinema-gold font-semibold mb-5 text-xs uppercase tracking-[0.3em]">
               {t("footer.quickLinks")}
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {quickLinks.map(({ key, to }) => (
                 <li key={key}>
                   <Link
                     to={to}
-                    className="text-stone-400 hover:text-amber-400 text-sm transition-colors"
+                    className="text-white/70 hover:text-cinema-gold text-sm transition-colors focus-ring-cinema"
                   >
                     {t(key)}
                   </Link>
@@ -83,15 +87,15 @@ const Footer = () => {
 
           {/* Adventures */}
           <div>
-            <h3 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">
+            <h3 className="text-cinema-gold font-semibold mb-5 text-xs uppercase tracking-[0.3em]">
               {t("footer.adventures")}
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {adventures.map(({ label, to }) => (
                 <li key={label}>
                   <Link
                     to={to}
-                    className="text-stone-400 hover:text-amber-400 text-sm transition-colors"
+                    className="text-white/70 hover:text-cinema-gold text-sm transition-colors focus-ring-cinema"
                   >
                     {label}
                   </Link>
@@ -102,44 +106,44 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h3 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">
+            <h3 className="text-cinema-gold font-semibold mb-5 text-xs uppercase tracking-[0.3em]">
               {t("footer.contact")}
             </h3>
-            <ul className="space-y-3 text-stone-400 text-sm">
-              <li>
-                <span className="block font-medium text-stone-300">{t("contact.address")}</span>
-                Arusha, Tanzania
+            <ul className="space-y-4 text-white/70 text-sm">
+              <li className="flex items-start gap-3">
+                <MapPin className="h-4 w-4 text-cinema-gold mt-0.5 shrink-0" aria-hidden="true" />
+                <span>Arusha, Tanzania</span>
               </li>
-              <li>
-                <span className="block font-medium text-stone-300">{t("contact.phone.label")}</span>
-                <a href="tel:+255613127329" className="hover:text-amber-400 transition-colors">
+              <li className="flex items-start gap-3">
+                <Phone className="h-4 w-4 text-cinema-gold mt-0.5 shrink-0" aria-hidden="true" />
+                <a href="tel:+255613127329" className="hover:text-cinema-gold transition-colors">
                   +255 613 127 329
                 </a>
               </li>
-              <li>
-                <span className="block font-medium text-stone-300">Email</span>
-                <a href="mailto:info@legadosafaris.com" className="hover:text-amber-400 transition-colors">
+              <li className="flex items-start gap-3">
+                <Mail className="h-4 w-4 text-cinema-gold mt-0.5 shrink-0" aria-hidden="true" />
+                <a href="mailto:info@legadosafaris.com" className="hover:text-cinema-gold transition-colors break-all">
                   info@legadosafaris.com
                 </a>
               </li>
-              <li>
-                <span className="block font-medium text-stone-300">{t("contact.hours")}</span>
-                Mon–Sat: 8:00 – 18:00
+              <li className="flex items-start gap-3">
+                <Clock className="h-4 w-4 text-cinema-gold mt-0.5 shrink-0" aria-hidden="true" />
+                <span>Mon–Sat: 8:00 – 18:00</span>
               </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-stone-500 text-xs">
+        <div className="mt-16 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-white/50 text-xs">
             © {year} LegadoSafaris. {t("footer.rights")}
           </p>
-          <div className="flex gap-5">
-            <a href="/privacy" className="text-stone-500 hover:text-stone-300 text-xs transition-colors">
+          <div className="flex gap-6">
+            <a href="/privacy" className="text-white/50 hover:text-cinema-gold text-xs transition-colors">
               {t("footer.privacy")}
             </a>
-            <a href="/terms" className="text-stone-500 hover:text-stone-300 text-xs transition-colors">
+            <a href="/terms" className="text-white/50 hover:text-cinema-gold text-xs transition-colors">
               {t("footer.terms")}
             </a>
           </div>
