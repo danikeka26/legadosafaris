@@ -97,6 +97,27 @@
   --safari-sky: oklch(0.6 0.12 230);
   --safari-sand: oklch(0.95 0.01 85);
   --safari-cream: oklch(0.98 0.005 85);
+
+  /* ── Cinematic dark luxury palette (used by storytelling sections) ── */
+  --cinema-bg: oklch(0.13 0.012 60);
+  --cinema-bg-elev: oklch(0.17 0.014 60);
+  --cinema-fg: oklch(0.97 0.005 85);
+  --cinema-muted: oklch(0.65 0.015 70);
+  --cinema-border: oklch(1 0 0 / 0.08);
+  --cinema-glass: oklch(1 0 0 / 0.06);
+  --cinema-glass-strong: oklch(1 0 0 / 0.12);
+  --cinema-glow: oklch(0.78 0.16 80 / 0.55);
+
+  /* Cinematic gradients */
+  --gradient-sunset: linear-gradient(135deg, oklch(0.35 0.08 35) 0%, oklch(0.55 0.18 45) 45%, oklch(0.78 0.16 80) 100%);
+  --gradient-night: linear-gradient(180deg, oklch(0.10 0.012 60) 0%, oklch(0.18 0.02 50) 60%, oklch(0.25 0.04 55) 100%);
+  --gradient-ember: radial-gradient(circle at 50% 100%, oklch(0.62 0.16 55 / 0.45) 0%, transparent 60%);
+  --gradient-cinema-overlay: linear-gradient(180deg, oklch(0 0 0 / 0.55) 0%, oklch(0 0 0 / 0.15) 35%, oklch(0 0 0 / 0.75) 100%);
+  --gradient-gold-text: linear-gradient(135deg, oklch(0.85 0.14 85) 0%, oklch(0.78 0.16 80) 50%, oklch(0.62 0.16 55) 100%);
+
+  /* Cinematic shadows */
+  --shadow-cinema: 0 30px 80px -20px oklch(0 0 0 / 0.6);
+  --shadow-glow-gold: 0 0 60px -10px oklch(0.78 0.16 80 / 0.55);
 }
 
 @layer base {
@@ -129,6 +150,127 @@
   .shadow-safari {
     box-shadow: 0 10px 40px -12px oklch(0.62 0.16 55 / 0.25);
   }
+
+  /* ── Cinematic utilities ── */
+  .cinema-section {
+    background: var(--cinema-bg);
+    color: var(--cinema-fg);
+    position: relative;
+    isolation: isolate;
+  }
+  .bg-cinema-night { background: var(--gradient-night); }
+  .bg-cinema-sunset { background: var(--gradient-sunset); }
+  .bg-cinema-ember { background: var(--gradient-ember); }
+  .bg-cinema-overlay { background: var(--gradient-cinema-overlay); }
+
+  .text-cinema-gold {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: var(--gradient-gold-text);
+  }
+
+  .glass-panel {
+    background: var(--cinema-glass);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--cinema-border);
+  }
+  .glass-panel-strong {
+    background: var(--cinema-glass-strong);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid var(--cinema-border);
+  }
+
+  .shadow-cinema { box-shadow: var(--shadow-cinema); }
+  .shadow-glow-gold { box-shadow: var(--shadow-glow-gold); }
+
+  .glow-hover {
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+  }
+  .glow-hover:hover {
+    box-shadow: var(--shadow-glow-gold);
+    transform: translateY(-2px);
+  }
+
+  /* Editorial display heading — extra tracking, ultra-tight leading */
+  .text-editorial {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+
+  /* Slow Ken Burns zoom for cinematic backgrounds */
+  .animate-slow-zoom {
+    animation: slow-zoom 24s ease-in-out infinite alternate;
+  }
+  @keyframes slow-zoom {
+    0%   { transform: scale(1) translate3d(0,0,0); }
+    100% { transform: scale(1.12) translate3d(-1%, -1%, 0); }
+  }
+
+  /* Ambient drifting dust particles */
+  .animate-drift {
+    animation: drift 18s linear infinite;
+  }
+  @keyframes drift {
+    0%   { transform: translate3d(0, 100vh, 0); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.6; }
+    100% { transform: translate3d(40px, -10vh, 0); opacity: 0; }
+  }
+
+  /* Reveal-on-scroll initial state — primitive sets data-revealed once visible */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(8px);
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform, filter;
+  }
+  [data-reveal="true"] {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  /* Snap scroll utilities for horizontal package carousel */
+  .snap-x-mandatory {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .snap-start { scroll-snap-align: start; }
+  .snap-center { scroll-snap-align: center; }
+
+  /* Hide scrollbar visually while keeping function */
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Focus ring on dark backgrounds */
+  .focus-ring-cinema:focus-visible {
+    outline: 2px solid var(--color-safari-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* Respect motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-zoom,
+  .animate-drift {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
 }
 
 .leaflet-container {
@@ -136,3 +278,10 @@
   height: 100%;
   z-index: 1;
 }
+
+/* Lenis smooth-scroll required styles */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
