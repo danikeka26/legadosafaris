@@ -35,7 +35,7 @@ const AmbientParticles = ({ count = 18, className = "" }: AmbientParticlesProps)
       {particles.map((p, i) => (
         <span
           key={i}
-          className="absolute bottom-0 rounded-full bg-amber-200/70 animate-drift"
+          className="absolute bottom-0 rounded-full animate-drift"
           style={{
             left: p.left,
             width: `${p.size}px`,
@@ -43,7 +43,8 @@ const AmbientParticles = ({ count = 18, className = "" }: AmbientParticlesProps)
             animationDelay: `${p.delay}s`,
             animationDuration: `${p.duration}s`,
             opacity: p.opacity,
-            boxShadow: `0 0 ${p.size * 3}px rgba(251, 191, 36, 0.4)`,
+            background: "var(--color-safari-gold)",
+            boxShadow: `0 0 ${p.size * 3}px var(--cinema-glow)`,
           }}
         />
       ))}

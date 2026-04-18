@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode, type CSSProperties } from "react";
+import { useEffect, useRef, type ReactNode, type CSSProperties, type ElementType } from "react";
 
 interface RevealOnScrollProps {
   children: ReactNode;
@@ -11,7 +11,7 @@ interface RevealOnScrollProps {
   /** Inline styles */
   style?: CSSProperties;
   /** Render as element (default div) */
-  as?: keyof JSX.IntrinsicElements;
+  as?: ElementType;
 }
 
 /**
