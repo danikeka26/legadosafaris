@@ -261,6 +261,15 @@ function DestinationDetailPage() {
           </Card>
         </div>
       </div>
+
+      {/* Sticky bottom CTA — appears after hero scroll */}
+      <StickyBookCTA
+        to="/packages"
+        label={`Explore ${destination.name} safaris`}
+        subLabel="Curated packages · custom itineraries available"
+        ctaText="Book this experience"
+        appearAfter={500}
+      />
     </div>
   );
 }
