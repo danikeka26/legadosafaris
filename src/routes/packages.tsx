@@ -4,6 +4,8 @@ import { Clock, Users, Star, Check, ChevronLeft, ChevronRight, ArrowRight } from
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/hooks/useLocale";
 import RevealOnScroll from "@/components/cinema/RevealOnScroll";
+import StickyBookCTA from "@/components/cinema/StickyBookCTA";
+import packagesHero from "@/assets/route-hero-packages.jpg";
 
 const packages = [
   { id: "1", name: "Serengeti Migration Safari", image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1600&q=85&fit=crop", days: 5, price: 2500, group: 8, rating: 4.9, difficulty: "Easy", desc: "Witness the Great Migration across the Serengeti. Game drives, luxury camping, and unforgettable wildlife encounters.", included: ["Airport transfers", "All meals", "Game drives", "Camping accommodation", "Park fees", "Professional guide"] },
@@ -41,6 +43,7 @@ function PackagesPage() {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(true);
+  const [activeDot, setActiveDot] = useState(0);
 
   useEffect(() => {
     const el = scrollerRef.current;
@@ -48,6 +51,9 @@ function PackagesPage() {
     const update = () => {
       setCanLeft(el.scrollLeft > 4);
       setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+      const cardW = el.clientWidth * 0.92;
+      const idx = Math.round(el.scrollLeft / Math.max(cardW, 1));
+      setActiveDot(Math.min(filtered.length - 1, Math.max(0, idx)));
     };
     update();
     el.addEventListener("scroll", update, { passive: true });
@@ -56,7 +62,7 @@ function PackagesPage() {
       el.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [filter]);
+  }, [filter, filtered.length]);
 
   const scroll = (dir: "left" | "right") => {
     const el = scrollerRef.current;
@@ -65,13 +71,22 @@ function PackagesPage() {
     el.scrollBy({ left: dir === "left" ? -w : w, behavior: "smooth" });
   };
 
+  const scrollToCard = (i: number) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const card = el.querySelectorAll<HTMLElement>("[data-pkg-card]")[i];
+    if (card) card.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+  };
+
+  const featured = filtered[0];
+
   return (
     <main className="cinema-section">
       {/* Cinematic hero strip */}
       <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-40 animate-slow-zoom"
-          style={{ backgroundImage: "url(https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1920&q=80)" }}
+          className="absolute inset-0 bg-cover bg-center opacity-50 animate-slow-zoom"
+          style={{ backgroundImage: `url(${packagesHero})` }}
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-cinema-overlay" aria-hidden="true" />
