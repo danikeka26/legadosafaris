@@ -46,6 +46,7 @@ const PackagesPreview = () => {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [activeDot, setActiveDot] = useState(0);
 
   useEffect(() => {
     const el = scrollerRef.current;
@@ -53,6 +54,10 @@ const PackagesPreview = () => {
     const update = () => {
       setCanScrollLeft(el.scrollLeft > 4);
       setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+      // Approx active card index based on scroll position
+      const cardW = el.clientWidth * 0.92;
+      const idx = Math.round(el.scrollLeft / Math.max(cardW, 1));
+      setActiveDot(Math.min(packages.length - 1, Math.max(0, idx)));
     };
     update();
     el.addEventListener("scroll", update, { passive: true });
@@ -68,6 +73,13 @@ const PackagesPreview = () => {
     if (!el) return;
     const w = el.clientWidth * 0.85;
     el.scrollBy({ left: dir === "left" ? -w : w, behavior: "smooth" });
+  };
+
+  const scrollToCard = (i: number) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const card = el.querySelectorAll<HTMLElement>("[data-pkg-card]")[i];
+    if (card) card.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
   };
 
   return (
@@ -124,8 +136,9 @@ const PackagesPreview = () => {
             <RevealOnScroll
               key={p.id}
               delay={i * 120}
-              className="snap-start shrink-0 w-[85vw] sm:w-[60vw] md:w-[480px] lg:w-[560px]"
+              className="snap-start shrink-0 w-[92vw] sm:w-[60vw] md:w-[480px] lg:w-[560px]"
             >
+              <div data-pkg-card>
               <Link
                 to="/booking/$packageId"
                 params={{ packageId: p.id }}
