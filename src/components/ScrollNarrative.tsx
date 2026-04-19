@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import narrative1 from "@/assets/narrative-1-passage.jpg";
+import narrative2 from "@/assets/narrative-2-migration.jpg";
+import narrative3 from "@/assets/narrative-3-luxury.jpg";
 
 /**
  * Single-viewport sticky cinematic narrative.
@@ -9,19 +12,19 @@ const scenes = [
     eyebrow: "Chapter I",
     title: "Not just a trip.",
     sub: "A passage through landscapes that have shaped imagination for centuries.",
-    bg: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1920&q=80",
+    bg: narrative1,
   },
   {
     eyebrow: "Chapter II",
     title: "A story you'll tell forever.",
     sub: "From the silence before sunrise to the thunder of a thousand wildebeest — moments that mark you.",
-    bg: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1920&q=80",
+    bg: narrative2,
   },
   {
     eyebrow: "Chapter III",
     title: "Luxury. Adventure. Authenticity.",
     sub: "Three pillars. One unforgettable Tanzania.",
-    bg: "https://images.unsplash.com/photo-1504214208698-ea1916a2195a?w=1920&q=80",
+    bg: narrative3,
   },
 ];
 

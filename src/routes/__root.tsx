@@ -1,4 +1,5 @@
 
+import { useEffect } from "react";
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/hooks/useAuth";
 import { LocaleProvider, useLocale } from "@/hooks/useLocale";
@@ -87,11 +88,12 @@ function InnerRoot() {
   const { language } = useLocale();
   const isRTL = language === "ar";
 
-  // Update html attributes dynamically
-  if (typeof document !== "undefined") {
+  // Update html attributes after mount only — avoids hydration mismatch
+  // (the SSR-rendered <html lang="en"> stays stable until client takeover).
+  useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = isRTL ? "rtl" : "ltr";
-  }
+  }, [language, isRTL]);
 
   return (
     <>
