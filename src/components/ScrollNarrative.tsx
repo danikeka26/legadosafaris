@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Cinematic 3-scene scroll narrative.
- * Uses sticky positioning so the hero text holds while you scroll through scenes.
- * Each scene fades/scales based on scroll progress within the section.
+ * Single-viewport sticky cinematic narrative.
+ * Scrolls through 3 chapters that crossfade in one screen-height of scroll.
  */
 const scenes = [
   {
@@ -58,31 +57,27 @@ const ScrollNarrative = () => {
     };
   }, []);
 
-  // Each scene takes 1/3 of progress
   const sceneCount = scenes.length;
+  // 3 scenes inside ~2 viewport heights of scroll → roomy but not exhausting
   const activeIndex = Math.min(sceneCount - 1, Math.floor(progress * sceneCount));
 
   return (
     <section
       ref={sectionRef}
       className="relative cinema-section"
-      style={{ height: `${sceneCount * 100}vh` }}
+      style={{ height: "200vh" }}
       aria-label="Our story"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        {/* Background layers — crossfade between scenes */}
         {scenes.map((scene, i) => {
           const sceneStart = i / sceneCount;
           const sceneEnd = (i + 1) / sceneCount;
-          // Local progress within this scene (0 → 1)
           const local = Math.max(0, Math.min(1, (progress - sceneStart) / (sceneEnd - sceneStart)));
-          // Opacity: fade in over first 25%, hold, fade out over last 25%
           const opacity = i === activeIndex
             ? 1
             : i === activeIndex - 1
               ? Math.max(0, 1 - local * 4)
               : 0;
-          // Subtle Ken Burns
           const scale = 1.05 + local * 0.08;
 
           return (
@@ -105,7 +100,6 @@ const ScrollNarrative = () => {
           );
         })}
 
-        {/* Foreground content — current scene's text */}
         <div className="relative z-10 h-full flex items-center justify-center px-6">
           <div className="max-w-4xl text-center">
             {scenes.map((scene, i) => {
@@ -129,7 +123,7 @@ const ScrollNarrative = () => {
                     <h2 className="text-editorial text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-6 italic">
                       {scene.title}
                     </h2>
-                    <p className="text-white/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
+                    <p className="text-white/85 text-base sm:text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
                       {scene.sub}
                     </p>
                   </div>
@@ -139,7 +133,6 @@ const ScrollNarrative = () => {
           </div>
         </div>
 
-        {/* Scene indicator (chapter dots) */}
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex gap-3" aria-hidden="true">
           {scenes.map((_, i) => (
             <div
@@ -147,7 +140,7 @@ const ScrollNarrative = () => {
               className="h-1 rounded-full transition-all duration-500"
               style={{
                 width: i === activeIndex ? "32px" : "12px",
-                background: i === activeIndex ? "var(--color-safari-gold)" : "rgba(255,255,255,0.3)",
+                background: i === activeIndex ? "var(--color-safari-gold)" : "rgba(255,255,255,0.35)",
               }}
             />
           ))}

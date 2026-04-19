@@ -21,6 +21,17 @@ const localImages: Record<string, string> = {
   manyara: "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=800&h=500&fit=crop",
 };
 
+// Aliases for shorter / legacy slugs → canonical slug
+const slugAliases: Record<string, string> = {
+  "serengeti": "serengeti-national-park",
+  "ngorongoro": "ngorongoro-crater",
+  "kilimanjaro": "mount-kilimanjaro",
+  "zanzibar": "zanzibar-archipelago",
+  "tarangire": "tarangire-national-park",
+  "manyara": "lake-manyara-national-park",
+  "lake-manyara": "lake-manyara-national-park",
+};
+
 const fallbackDestinations: Record<string, any> = {
   "serengeti-national-park": {
     name: "Serengeti National Park", slug: "serengeti-national-park", category: "National Park",
@@ -68,12 +79,16 @@ const fallbackDestinations: Record<string, any> = {
 
 export const Route = createFileRoute("/destinations/$slug")({
   component: DestinationDetailPage,
-  head: ({ params }) => ({
-    meta: [
-      { title: `${fallbackDestinations[params.slug]?.name || "Destination"} — LegadoSafaris` },
-      { name: "description", content: fallbackDestinations[params.slug]?.description?.slice(0, 155) || "Explore this amazing Tanzania destination." },
-    ],
-  }),
+  head: ({ params }) => {
+    const resolved = slugAliases[params.slug] || params.slug;
+    const dest = fallbackDestinations[resolved];
+    return {
+      meta: [
+        { title: `${dest?.name || "Destination"} — LegadoSafaris` },
+        { name: "description", content: dest?.description?.slice(0, 155) || "Explore this amazing Tanzania destination." },
+      ],
+    };
+  },
 });
 
 function DestinationDetailPage() {
@@ -87,14 +102,15 @@ function DestinationDetailPage() {
 
   useEffect(() => {
     if (!slug) return;
-    const staticDest = fallbackDestinations[slug];
+    const resolvedSlug = slugAliases[slug] || slug;
+    const staticDest = fallbackDestinations[resolvedSlug];
     if (staticDest) {
       setDestination(staticDest);
       setLoading(false);
     }
     (async () => {
       try {
-        const { data: dbDest } = await supabase.from("destinations").select("*").eq("slug", slug).maybeSingle();
+        const { data: dbDest } = await supabase.from("destinations").select("*").eq("slug", resolvedSlug).maybeSingle();
         if (dbDest) {
           setDestination(dbDest);
           const { data: revs } = await supabase.from("reviews").select("*").eq("destination_id", dbDest.id).eq("is_approved", true).order("created_at", { ascending: false });
