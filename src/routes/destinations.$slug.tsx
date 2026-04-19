@@ -21,6 +21,17 @@ const localImages: Record<string, string> = {
   manyara: "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=800&h=500&fit=crop",
 };
 
+// Aliases for shorter / legacy slugs → canonical slug
+const slugAliases: Record<string, string> = {
+  "serengeti": "serengeti-national-park",
+  "ngorongoro": "ngorongoro-crater",
+  "kilimanjaro": "mount-kilimanjaro",
+  "zanzibar": "zanzibar-archipelago",
+  "tarangire": "tarangire-national-park",
+  "manyara": "lake-manyara-national-park",
+  "lake-manyara": "lake-manyara-national-park",
+};
+
 const fallbackDestinations: Record<string, any> = {
   "serengeti-national-park": {
     name: "Serengeti National Park", slug: "serengeti-national-park", category: "National Park",
@@ -68,12 +79,16 @@ const fallbackDestinations: Record<string, any> = {
 
 export const Route = createFileRoute("/destinations/$slug")({
   component: DestinationDetailPage,
-  head: ({ params }) => ({
-    meta: [
-      { title: `${fallbackDestinations[params.slug]?.name || "Destination"} — LegadoSafaris` },
-      { name: "description", content: fallbackDestinations[params.slug]?.description?.slice(0, 155) || "Explore this amazing Tanzania destination." },
-    ],
-  }),
+  head: ({ params }) => {
+    const resolved = slugAliases[params.slug] || params.slug;
+    const dest = fallbackDestinations[resolved];
+    return {
+      meta: [
+        { title: `${dest?.name || "Destination"} — LegadoSafaris` },
+        { name: "description", content: dest?.description?.slice(0, 155) || "Explore this amazing Tanzania destination." },
+      ],
+    };
+  },
 });
 
 function DestinationDetailPage() {
@@ -87,14 +102,15 @@ function DestinationDetailPage() {
 
   useEffect(() => {
     if (!slug) return;
-    const staticDest = fallbackDestinations[slug];
+    const resolvedSlug = slugAliases[slug] || slug;
+    const staticDest = fallbackDestinations[resolvedSlug];
     if (staticDest) {
       setDestination(staticDest);
       setLoading(false);
     }
     (async () => {
       try {
-        const { data: dbDest } = await supabase.from("destinations").select("*").eq("slug", slug).maybeSingle();
+        const { data: dbDest } = await supabase.from("destinations").select("*").eq("slug", resolvedSlug).maybeSingle();
         if (dbDest) {
           setDestination(dbDest);
           const { data: revs } = await supabase.from("reviews").select("*").eq("destination_id", dbDest.id).eq("is_approved", true).order("created_at", { ascending: false });
@@ -137,21 +153,21 @@ function DestinationDetailPage() {
   const highlights = destination.highlights || [];
 
   return (
-    <div className="pt-20">
-      {/* Hero */}
-      <div className="relative h-[50vh] overflow-hidden">
-        <img src={heroImage} alt={destination.name} className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-hero-overlay" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-          <Badge className="bg-safari-gradient text-primary-foreground mb-3">{destination.category}</Badge>
-          <h1 className="text-4xl md:text-5xl font-bold text-primary-foreground font-[var(--font-display)]">{destination.name}</h1>
-          <p className="text-primary-foreground/80 mt-2 flex items-center gap-1"><MapPin className="h-4 w-4" /> Tanzania</p>
+    <div>
+      {/* Cinematic hero */}
+      <div className="relative h-[70vh] min-h-[500px] overflow-hidden cinema-section">
+        <img src={heroImage} alt={destination.name} className="absolute inset-0 w-full h-full object-cover animate-slow-zoom" />
+        <div className="absolute inset-0 bg-cinema-overlay" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 pt-20">
+          <Badge className="bg-safari-gradient text-white mb-4 shadow-glow-gold border-0 uppercase tracking-widest text-[10px] px-3 py-1">{destination.category}</Badge>
+          <h1 className="text-editorial text-5xl md:text-7xl font-bold text-white italic mb-3 max-w-4xl">{destination.name}</h1>
+          <p className="text-white/80 mt-2 flex items-center gap-1.5 text-sm uppercase tracking-widest"><MapPin className="h-4 w-4" /> Tanzania</p>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-8">
-        <Button asChild variant="ghost" className="mb-6">
-          <Link to="/destinations">← All Destinations</Link>
+      <div className="container mx-auto px-4 py-16 max-w-6xl">
+        <Button asChild variant="ghost" className="mb-8 -ml-3">
+          <Link to="/destinations"><ArrowLeft className="h-4 w-4 mr-2" /> All Destinations</Link>
         </Button>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
