@@ -159,9 +159,9 @@ function PackagesPage() {
             <RevealOnScroll
               key={p.id}
               delay={i * 100}
-              className="snap-start shrink-0 w-[85vw] sm:w-[60vw] md:w-[480px] lg:w-[560px]"
+              className="snap-start shrink-0 w-[92vw] sm:w-[60vw] md:w-[480px] lg:w-[560px]"
             >
-              <article className="group relative aspect-[3/4] md:aspect-[4/5] rounded-3xl overflow-hidden glass-panel glow-hover">
+              <article data-pkg-card className="group relative aspect-[3/4] md:aspect-[4/5] rounded-3xl overflow-hidden glass-panel glow-hover">
                 <img
                   src={p.image}
                   alt={`${p.name} — ${p.desc}`}
