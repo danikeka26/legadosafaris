@@ -262,6 +262,7 @@
   .animate-slow-zoom,
   .animate-drift {
     animation: none !important;
+    transform: none !important;
   }
   [data-reveal] {
     opacity: 1 !important;
@@ -269,7 +270,15 @@
     filter: none !important;
     transition: none !important;
   }
-  * {
+  /* Disable smooth-scroll behaviour */
+  html, body {
+    scroll-behavior: auto !important;
+  }
+  /* Neutralise framer-motion + tailwind transitions */
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
 }

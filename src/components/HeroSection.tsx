@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import { ChevronDown, VolumeX, Volume2 } from "lucide-react";
 import { useLocale } from "@/hooks/useLocale";
 import AmbientParticles from "@/components/cinema/AmbientParticles";
+import heroSavanna from "@/assets/hero-savanna.jpg";
 
 const heroVideo = "https://cdn.pixabay.com/video/2026/03/05/338442_medium.mp4";
-const heroPoster =
-  "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1920&h=1080&fit=crop&q=85";
+const heroPoster = heroSavanna;
 
 const HeroSection = () => {
   const { t } = useLocale();
