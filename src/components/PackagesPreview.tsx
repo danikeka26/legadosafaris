@@ -138,10 +138,10 @@ const PackagesPreview = () => {
               delay={i * 120}
               className="snap-start shrink-0 w-[92vw] sm:w-[60vw] md:w-[480px] lg:w-[560px]"
             >
-              <div data-pkg-card>
               <Link
                 to="/booking/$packageId"
                 params={{ packageId: p.id }}
+                data-pkg-card
                 className="group block relative aspect-[3/4] md:aspect-[4/5] rounded-3xl overflow-hidden glow-hover focus-ring-cinema"
                 aria-label={`Explore ${p.name} — ${p.days} day safari from ${formatPrice(p.price)}`}
               >
@@ -209,6 +209,23 @@ const PackagesPreview = () => {
           {/* trailing spacer */}
           <div className="shrink-0 hidden lg:block" style={{ width: "calc((100vw - 1280px) / 2)" }} />
         </div>
+      </div>
+
+      {/* Mobile swipe-hint dot pagination */}
+      <div className="md:hidden flex justify-center gap-2 mt-2 mb-2" aria-hidden="true">
+        {packages.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => scrollToCard(i)}
+            className="h-2 rounded-full transition-all duration-300 focus-ring-cinema"
+            style={{
+              width: i === activeDot ? "26px" : "8px",
+              background:
+                i === activeDot ? "var(--color-safari-gold)" : "rgba(255,255,255,0.35)",
+            }}
+            aria-label={`Go to package ${i + 1}`}
+          />
+        ))}
       </div>
 
       <div className="text-center mt-10">
