@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import StickyBookCTA from "@/components/cinema/StickyBookCTA";
 
 const localImages: Record<string, string> = {
   serengeti: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&h=500&fit=crop",

@@ -225,6 +225,23 @@ function PackagesPage() {
         </div>
       </div>
 
+      {/* Mobile swipe-hint dot pagination */}
+      <div className="md:hidden flex justify-center gap-2 mt-1 mb-8 px-4">
+        {filtered.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => scrollToCard(i)}
+            className="h-2 rounded-full transition-all duration-300 focus-ring-cinema"
+            style={{
+              width: i === activeDot ? "26px" : "8px",
+              background:
+                i === activeDot ? "var(--color-safari-gold)" : "rgba(255,255,255,0.35)",
+            }}
+            aria-label={`Go to package ${i + 1}`}
+          />
+        ))}
+      </div>
+
       {/* Custom CTA — sunset gradient finale */}
       <section className="relative py-24 overflow-hidden">
         <div className="absolute inset-0 bg-cinema-sunset opacity-90" aria-hidden="true" />
@@ -247,6 +264,18 @@ function PackagesPage() {
           </RevealOnScroll>
         </div>
       </section>
+
+      {/* Sticky bottom Book CTA — appears after hero */}
+      {featured && (
+        <StickyBookCTA
+          to="/booking/$packageId"
+          params={{ packageId: featured.id }}
+          label={featured.name}
+          subLabel={`${featured.days} ${t("pkg.days")} · ${formatPrice(featured.price)}`}
+          ctaText={t("packages.bookNow")}
+          appearAfter={500}
+        />
+      )}
     </main>
   );
 }
