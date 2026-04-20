@@ -60,9 +60,12 @@ const Navbar = () => {
   const { t, language, currency, setLanguage, setCurrency } = useLocale();
   const { user, isAdmin, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [localeOpen, setLocaleOpen] = useState(false);
-  const localeRef = useRef<HTMLDivElement>(null!);
-  useClickOutside(localeRef, () => setLocaleOpen(false));
+  const [langOpen, setLangOpen] = useState(false);
+  const [curOpen, setCurOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null!);
+  const curRef = useRef<HTMLDivElement>(null!);
+  useClickOutside(langRef, () => setLangOpen(false));
+  useClickOutside(curRef, () => setCurOpen(false));
 
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
