@@ -37,7 +37,7 @@ const destinations = [
   },
   {
     id: "mount-kilimanjaro",
-    image: "https://images.unsplash.com/photo-1609198093458-45caab014420?w=1200&q=85&fit=crop",
+    image: "https://images.unsplash.com/photo-1589553416260-f586c8f1514f?w=1200&q=85&fit=crop",
     nameKey: "Mount Kilimanjaro",
     regionKey: "Northern Tanzania",
     rating: 4.8,
