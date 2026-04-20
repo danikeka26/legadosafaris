@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ZoomIn } from "lucide-react";
 import { useLocale } from "@/hooks/useLocale";
 import RevealOnScroll from "@/components/cinema/RevealOnScroll";
+import galleryHero from "@/assets/route-hero-gallery.jpg";
 
 export const Route = createFileRoute("/gallery")({
   component: GalleryPage,
@@ -51,8 +52,8 @@ function GalleryPage() {
       {/* Cinematic hero */}
       <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-40 animate-slow-zoom"
-          style={{ backgroundImage: "url(https://images.unsplash.com/photo-1549366021-9f761d450615?w=1920&q=80)" }}
+          className="absolute inset-0 bg-cover bg-center opacity-55 animate-slow-zoom"
+          style={{ backgroundImage: `url(${galleryHero})` }}
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-cinema-overlay" aria-hidden="true" />

@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { CheckCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/hooks/useLocale";
+import RevealOnScroll from "@/components/cinema/RevealOnScroll";
+import customHero from "@/assets/route-hero-custom.jpg";
 
 export const Route = createFileRoute("/custom-package")({
   component: CustomPackagePage,
@@ -57,22 +59,27 @@ function CustomPackagePage() {
   };
 
   return (
-    <main className="pt-16 pb-20">
-      {/* Hero */}
-      <section className="py-16 bg-stone-900 text-white relative overflow-hidden">
+    <main className="pb-20">
+      {/* Cinematic hero */}
+      <section className="relative cinema-section pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-20"
-          style={{ backgroundImage: "url(https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1600&q=80&fit=crop)" }}
+          className="absolute inset-0 bg-cover bg-center opacity-55 animate-slow-zoom"
+          style={{ backgroundImage: `url(${customHero})` }}
           aria-hidden="true"
         />
+        <div className="absolute inset-0 bg-cinema-overlay" aria-hidden="true" />
         <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <p className="text-amber-400 font-semibold text-sm uppercase tracking-widest mb-3">
-            {t("custom.label")}
-          </p>
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4">{t("custom.title")}</h1>
-          <p className="text-white/80 text-lg">
-            Tell us your dream — we'll craft an unforgettable Tanzania experience just for you.
-          </p>
+          <RevealOnScroll>
+            <p className="text-cinema-gold uppercase tracking-[0.4em] text-xs sm:text-sm font-semibold mb-4">
+              {t("custom.label")}
+            </p>
+            <h1 className="text-editorial text-5xl sm:text-6xl md:text-7xl font-bold text-white italic mb-5" style={{ textShadow: "0 4px 24px rgba(0,0,0,0.6)" }}>
+              {t("custom.title")}
+            </h1>
+            <p className="text-white/85 text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.7)" }}>
+              Tell us your dream — we'll craft an unforgettable Tanzania experience just for you.
+            </p>
+          </RevealOnScroll>
         </div>
       </section>
 
