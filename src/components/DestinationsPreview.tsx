@@ -71,60 +71,45 @@ const DestinationsPreview = () => {
           </h2>
         </RevealOnScroll>
 
-        {/* Editorial asymmetric grid — first card spans wider on lg */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        {/* Uniform editorial grid — all cards equal size for consistency */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {destinations.map((dest, i) => (
-            <RevealOnScroll
-              key={dest.id}
-              delay={i * 100}
-              className={i === 0 ? "lg:col-span-2 lg:row-span-2" : ""}
-            >
+            <RevealOnScroll key={dest.id} delay={i * 100}>
               <Link
                 to="/destinations/$slug"
                 params={{ slug: dest.id }}
                 className="group relative block overflow-hidden rounded-3xl glass-panel glow-hover focus-ring-cinema h-full"
                 aria-label={`Explore ${dest.nameKey}`}
               >
-                <div
-                  className={`relative overflow-hidden ${
-                    i === 0 ? "aspect-[4/3] lg:aspect-[16/11]" : "aspect-[4/5]"
-                  }`}
-                >
+                <div className="relative overflow-hidden aspect-[3/4]">
                   <img
                     src={dest.image}
                     alt={`${dest.nameKey} — safari destination in ${dest.regionKey}`}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
                     loading="lazy"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
-                  {/* Cinematic darken overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
 
-                  {/* Top-right rating */}
                   <div className="absolute top-4 right-4 glass-panel-strong text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5">
                     <Star className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden="true" />
                     <span className="font-semibold">{dest.rating}</span>
-                    <span className="text-white/60">({dest.reviewCount})</span>
+                    <span className="text-white/60 hidden sm:inline">({dest.reviewCount})</span>
                   </div>
 
-                  {/* Bottom content */}
-                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-                    <div className="flex items-center gap-1.5 text-cinema-gold text-xs uppercase tracking-widest mb-3 font-semibold">
+                  <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+                    <div className="flex items-center gap-1.5 text-cinema-gold text-[10px] uppercase tracking-widest mb-2 font-semibold">
                       <MapPin className="h-3 w-3" aria-hidden="true" />
-                      <span>{dest.regionKey}</span>
+                      <span className="truncate">{dest.regionKey}</span>
                     </div>
-                    <h3
-                      className={`text-editorial text-white font-bold mb-3 ${
-                        i === 0 ? "text-3xl md:text-5xl" : "text-2xl md:text-3xl"
-                      }`}
-                    >
+                    <h3 className="text-editorial text-white font-bold mb-3 text-xl md:text-2xl">
                       {dest.nameKey}
                     </h3>
-                    <div className="flex flex-wrap gap-1.5 mb-4">
-                      {dest.highlightKeys.slice(0, i === 0 ? 3 : 2).map((h) => (
+                    <div className="flex flex-wrap gap-1.5 mb-3">
+                      {dest.highlightKeys.slice(0, 2).map((h) => (
                         <span
                           key={h}
-                          className="text-[10px] uppercase tracking-wider glass-panel text-white/90 px-2.5 py-1 rounded-full"
+                          className="text-[10px] uppercase tracking-wider glass-panel text-white/90 px-2 py-0.5 rounded-full"
                         >
                           {h}
                         </span>

@@ -158,21 +158,29 @@ function AdminDashboard() {
   ];
 
   return (
-    <div className="pt-20">
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
+    <main className="pt-20">
+      <section className="relative cinema-section pt-10 pb-8 overflow-hidden">
+        <div className="absolute inset-0 bg-cinema-overlay" aria-hidden="true" />
+        <div className="relative container mx-auto px-4 flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-3">
-            <Button variant="ghost" size="sm" onClick={() => navigate({ to: "/" })}><ArrowLeft className="h-4 w-4" /></Button>
+            <Button variant="ghost" size="sm" onClick={() => navigate({ to: "/" })} className="text-white/80 hover:text-white hover:bg-white/10">
+              <ArrowLeft className="h-4 w-4" />
+            </Button>
             <div>
-              <h1 className="text-2xl font-bold font-[var(--font-display)]">Admin Dashboard</h1>
-              <p className="text-sm text-muted-foreground">Logged in as {user?.email}</p>
+              <p className="text-cinema-gold uppercase tracking-[0.3em] text-[10px] font-semibold">Dashboard</p>
+              <h1 className="text-editorial text-2xl md:text-3xl font-bold text-white italic">Admin</h1>
+              <p className="text-xs text-white/60">Logged in as {user?.email}</p>
             </div>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={fetchData}><RefreshCw className="h-4 w-4 mr-1" /> Refresh</Button>
-            <Button variant="ghost" size="sm" onClick={async () => { await logout(); navigate({ to: "/" }); }} className="text-destructive">Sign Out</Button>
+            <Button variant="outline" size="sm" onClick={fetchData} className="border-white/20 text-white hover:bg-white/10"><RefreshCw className="h-4 w-4 mr-1" /> Refresh</Button>
+            <Button variant="ghost" size="sm" onClick={async () => { await logout(); navigate({ to: "/" }); }} className="text-red-300 hover:text-red-200 hover:bg-white/10">Sign Out</Button>
           </div>
         </div>
+      </section>
+
+      <div className="bg-background pt-6">
+      <div className="container mx-auto px-4 py-4">
 
         {error && (
           <div className="bg-destructive/10 text-destructive p-3 rounded-lg mb-4 flex items-center gap-2 text-sm">
@@ -291,6 +299,7 @@ function AdminDashboard() {
           </>
         )}
       </div>
-    </div>
+      </div>
+    </main>
   );
 }

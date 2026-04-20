@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, Globe, ChevronDown, User } from "lucide-react";
+import { Menu, X, Globe, ChevronDown, User, Coins } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
@@ -13,6 +13,14 @@ import {
   type Currency,
 } from "@/hooks/useLocale";
 import { useAuth } from "@/hooks/useAuth";
+
+// Currency symbol per code (for compact dropdown trigger)
+const currencySymbols: Record<Currency, string> = {
+  USD: "$", EUR: "€", GBP: "£", TZS: "TSh", CHF: "₣", SEK: "kr",
+  NOK: "kr", DKK: "kr", PLN: "zł", CZK: "Kč", JPY: "¥", CNY: "¥",
+  KRW: "₩", AED: "د.إ", AUD: "A$", CAD: "C$", BRL: "R$", RUB: "₽",
+  HUF: "Ft", HKD: "HK$",
+};
 
 const navLinks = [
   { key: "nav.home", to: "/" },
@@ -52,9 +60,12 @@ const Navbar = () => {
   const { t, language, currency, setLanguage, setCurrency } = useLocale();
   const { user, isAdmin, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [localeOpen, setLocaleOpen] = useState(false);
-  const localeRef = useRef<HTMLDivElement>(null!);
-  useClickOutside(localeRef, () => setLocaleOpen(false));
+  const [langOpen, setLangOpen] = useState(false);
+  const [curOpen, setCurOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null!);
+  const curRef = useRef<HTMLDivElement>(null!);
+  useClickOutside(langRef, () => setLangOpen(false));
+  useClickOutside(curRef, () => setCurOpen(false));
 
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {

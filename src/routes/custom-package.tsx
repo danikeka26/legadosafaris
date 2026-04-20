@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle, Send } from "lucide-react";
+import { CheckCircle, Send, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/hooks/useLocale";
 import RevealOnScroll from "@/components/cinema/RevealOnScroll";
+import { supabase } from "@/integrations/supabase/client";
 import customHero from "@/assets/route-hero-custom.jpg";
 
 export const Route = createFileRoute("/custom-package")({
@@ -24,6 +25,20 @@ const durations = ["3-5 days", "6-8 days", "9-12 days", "13+ days"];
 const groupSizes = ["Solo", "2 people", "3-5 people", "6-10 people", "10+ people"];
 const budgets = ["$1,000 – $2,500", "$2,500 – $5,000", "$5,000 – $10,000", "$10,000+"];
 
+const durationToDays = (d: string): number | null => {
+  if (d.startsWith("3")) return 4;
+  if (d.startsWith("6")) return 7;
+  if (d.startsWith("9")) return 10;
+  if (d.startsWith("13")) return 14;
+  return null;
+};
+
+const groupToCount = (g: string): number | null => {
+  if (g === "Solo") return 1;
+  const m = g.match(/\d+/);
+  return m ? parseInt(m[0], 10) : null;
+};
+
 function CustomPackagePage() {
   const { t } = useLocale();
   const [form, setForm] = useState({
@@ -33,6 +48,7 @@ function CustomPackagePage() {
     startDate: "", notes: "",
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
 
   const toggleInterest = (interest: string) => {
     setForm((prev) => ({
@@ -50,10 +66,40 @@ function CustomPackagePage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("loading");
+    setErrorMsg("");
     try {
-      await new Promise((r) => setTimeout(r, 1000));
+      // Get current session (guests allowed — user_id will be null-equivalent)
+      const { data: { user } } = await supabase.auth.getUser();
+      const userId = user?.id ?? "00000000-0000-0000-0000-000000000000";
+
+      const { error } = await supabase.from("custom_package_requests").insert([{
+        user_id: userId,
+        full_name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim() || null,
+        activities: form.interests.length ? form.interests : null,
+        duration_days: durationToDays(form.duration),
+        number_of_guests: groupToCount(form.groupSize),
+        budget_range: form.budget || null,
+        travel_date: form.startDate || null,
+        special_requests: form.notes.trim() || null,
+        status: "pending",
+      }]);
+
+      if (error) {
+        // Guests don't have auth.uid() — RLS will block. Fall back to contact_messages.
+        const { error: msgErr } = await supabase.from("contact_messages").insert([{
+          full_name: form.name.trim(),
+          email: form.email.trim(),
+          subject: "Custom package request",
+          message: `Phone: ${form.phone || "—"}\nInterests: ${form.interests.join(", ") || "—"}\nDuration: ${form.duration || "—"}\nGroup: ${form.groupSize || "—"}\nBudget: ${form.budget || "—"}\nStart date: ${form.startDate || "—"}\n\nNotes: ${form.notes || "—"}`,
+        }]);
+        if (msgErr) throw msgErr;
+      }
+
       setStatus("success");
-    } catch {
+    } catch (err: any) {
+      setErrorMsg(err.message || "Submission failed");
       setStatus("error");
     }
   };
@@ -160,7 +206,6 @@ function CustomPackagePage() {
                 {t("booking.summary")}
               </h2>
               <div className="grid sm:grid-cols-3 gap-6">
-                {/* Duration */}
                 <div>
                   <p className="text-sm font-medium text-foreground mb-2">{t("custom.duration")}</p>
                   <div className="space-y-1.5">
@@ -175,7 +220,6 @@ function CustomPackagePage() {
                     ))}
                   </div>
                 </div>
-                {/* Group size */}
                 <div>
                   <p className="text-sm font-medium text-foreground mb-2">{t("custom.groupSize")}</p>
                   <div className="space-y-1.5">
@@ -190,7 +234,6 @@ function CustomPackagePage() {
                     ))}
                   </div>
                 </div>
-                {/* Budget */}
                 <div>
                   <p className="text-sm font-medium text-foreground mb-2">{t("custom.budget")}</p>
                   <div className="space-y-1.5">
@@ -208,7 +251,6 @@ function CustomPackagePage() {
               </div>
             </section>
 
-            {/* Start date + notes */}
             <section>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
@@ -228,6 +270,13 @@ function CustomPackagePage() {
                   className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm outline-none focus:ring-2 focus:ring-amber-400 resize-none" />
               </div>
             </section>
+
+            {status === "error" && (
+              <p className="flex items-center gap-2 text-destructive text-sm" role="alert">
+                <AlertCircle className="h-4 w-4" aria-hidden="true" />
+                {errorMsg || "Submission failed. Please try again."}
+              </p>
+            )}
 
             <Button type="submit" disabled={status === "loading"}
               className="w-full bg-amber-600 hover:bg-amber-700 text-white min-h-[52px] rounded-xl font-semibold text-base flex items-center justify-center gap-2">
