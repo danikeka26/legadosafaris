@@ -97,36 +97,41 @@ function MapPage() {
   }, []);
 
   return (
-    <div className="pt-20">
-      <div className="container mx-auto px-4 py-12">
-        <div className="text-center mb-8">
-          <p className="text-primary font-medium uppercase tracking-wide mb-2">Explore</p>
-          <h1 className="text-4xl md:text-5xl font-bold font-[var(--font-display)] mb-4">Interactive Map</h1>
-          <p className="text-muted-foreground">Discover parks, islands, mountains, and attractions across Tanzania.</p>
+    <main className="pt-20">
+      <section className="relative cinema-section pt-12 pb-10 md:pt-16 md:pb-12 overflow-hidden">
+        <div className="absolute inset-0 bg-cinema-overlay" aria-hidden="true" />
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <p className="text-cinema-gold uppercase tracking-[0.3em] text-xs font-semibold mb-3">Explore</p>
+          <h1 className="text-editorial text-4xl md:text-5xl font-bold text-white italic mb-3">Interactive Map</h1>
+          <p className="text-white/70 max-w-xl mx-auto">Discover parks, islands, mountains, and attractions across Tanzania.</p>
         </div>
+      </section>
 
-        <div className="flex justify-center gap-2 mb-6 flex-wrap">
-          {types.map((t) => (
-            <Button key={t} variant="outline" size="sm" onClick={() => setSelectedType(t)} className={selectedType === t ? "bg-safari-gradient text-primary-foreground" : ""}>
-              {t === "all" ? "All" : t}
-            </Button>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          <div className="lg:col-span-3 h-[500px] rounded-xl overflow-hidden border">
-            <div ref={mapContainerRef} className="w-full h-full" />
-          </div>
-          <div className="space-y-2 max-h-[500px] overflow-y-auto">
-            {filtered.map((a) => (
-              <div key={a.name} className="p-3 rounded-lg bg-card border hover:shadow-md transition-shadow cursor-pointer">
-                <p className="font-semibold text-sm">{a.name}</p>
-                <p className="text-xs text-muted-foreground">{a.type} · {a.desc}</p>
-              </div>
+      <section className="bg-background py-10 md:py-14">
+        <div className="container mx-auto px-4">
+          <div className="flex justify-center gap-2 mb-6 flex-wrap">
+            {types.map((tp) => (
+              <Button key={tp} variant="outline" size="sm" onClick={() => setSelectedType(tp)}
+                className={`rounded-full ${selectedType === tp ? "bg-safari-gradient text-white border-transparent shadow-glow-gold" : ""}`}>
+                {tp === "all" ? "All" : tp}
+              </Button>
             ))}
           </div>
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <div className="lg:col-span-3 h-[500px] rounded-3xl overflow-hidden border border-border shadow-xl">
+              <div ref={mapContainerRef} className="w-full h-full" />
+            </div>
+            <div className="space-y-2 max-h-[500px] overflow-y-auto pr-1">
+              {filtered.map((a) => (
+                <div key={a.name} className="p-3 rounded-2xl bg-card border border-border hover:shadow-md hover:border-cinema-gold/50 transition-all cursor-pointer">
+                  <p className="font-semibold text-sm text-foreground">{a.name}</p>
+                  <p className="text-xs text-muted-foreground">{a.type} · {a.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
