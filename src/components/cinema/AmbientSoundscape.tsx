@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Headphones, HeadphoneOff } from "lucide-react";
+import { Headphones, VolumeX } from "lucide-react";
 
 /**
  * Ambient safari soundscape generated with WebAudio (no asset deps).
@@ -170,7 +170,7 @@ const AmbientSoundscape = ({ className = "" }: Props) => {
       {enabled ? (
         <Headphones className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
       ) : (
-        <HeadphoneOff className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
+        <Headphones className="h-4 w-4 md:h-5 md:w-5 opacity-60" aria-hidden="true" />
       )}
     </motion.button>
   );
