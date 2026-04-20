@@ -5,6 +5,7 @@ import { MapPin, Phone, Mail, Clock, Send, CheckCircle, AlertCircle } from "luci
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/hooks/useLocale";
 import RevealOnScroll from "@/components/cinema/RevealOnScroll";
+import { supabase } from "@/integrations/supabase/client";
 import contactHero from "@/assets/route-hero-contact.jpg";
 
 export const Route = createFileRoute("/contact")({
@@ -30,7 +31,13 @@ function ContactPage() {
     e.preventDefault();
     setStatus("loading");
     try {
-      await new Promise((r) => setTimeout(r, 1000));
+      const { error } = await supabase.from("contact_messages").insert([{
+        full_name: form.name.trim(),
+        email: form.email.trim(),
+        subject: "Website contact form",
+        message: `Phone: ${form.phone || "—"}\n\n${form.message.trim()}`,
+      }]);
+      if (error) throw error;
       setStatus("success");
       setForm({ name: "", email: "", phone: "", message: "" });
     } catch {
