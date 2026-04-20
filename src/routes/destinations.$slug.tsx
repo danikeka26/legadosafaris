@@ -12,14 +12,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import StickyBookCTA from "@/components/cinema/StickyBookCTA";
+import kilimanjaroImg from "@/assets/destination-kilimanjaro.jpg";
+import destinationsHero from "@/assets/route-hero-destinations.jpg";
 
 const localImages: Record<string, string> = {
-  serengeti: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&h=500&fit=crop",
-  ngorongoro: "https://images.unsplash.com/photo-1741850820302-64d2d4b9370e?w=800&h=500&fit=crop",
-  kilimanjaro: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=500&fit=crop",
-  zanzibar: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=500&fit=crop",
-  tarangire: "https://images.unsplash.com/photo-1700221824708-012001e5ccb8?w=800&h=500&fit=crop",
-  manyara: "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=800&h=500&fit=crop",
+  serengeti: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1600&h=1000&fit=crop&q=85",
+  ngorongoro: destinationsHero,
+  kilimanjaro: kilimanjaroImg,
+  zanzibar: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&h=1000&fit=crop&q=85",
+  tarangire: "https://images.unsplash.com/photo-1700221824708-012001e5ccb8?w=1600&h=1000&fit=crop&q=85",
+  manyara: "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=1600&h=1000&fit=crop&q=85",
 };
 
 // Aliases for shorter / legacy slugs → canonical slug
