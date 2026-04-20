@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronDown, VolumeX, Volume2 } from "lucide-react";
 import { useLocale } from "@/hooks/useLocale";
 import AmbientParticles from "@/components/cinema/AmbientParticles";
+import AmbientSoundscape from "@/components/cinema/AmbientSoundscape";
 import heroSavanna from "@/assets/hero-savanna.jpg";
 
 const heroVideo = "https://cdn.pixabay.com/video/2026/03/05/338442_medium.mp4";
@@ -197,24 +198,28 @@ const HeroSection = () => {
         </motion.div>
       </div>
 
-      {/* Mute/unmute */}
-      {videoReady && !videoFailed && (
-        <motion.button
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          onClick={toggleMute}
-          className="absolute bottom-20 right-4 md:right-8 z-20 glass-panel-strong text-white p-3 rounded-full hover:scale-110 transition-transform focus-ring-cinema"
-          aria-label={muted ? "Unmute background video" : "Mute background video"}
-          title={muted ? "Unmute video" : "Mute video"}
-        >
-          {muted ? (
-            <VolumeX className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
-          ) : (
-            <Volume2 className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
-          )}
-        </motion.button>
-      )}
+      {/* Audio controls — video mute + ambient soundscape */}
+      <div className="absolute bottom-20 right-4 md:right-8 z-20 flex flex-col gap-2">
+        {videoReady && !videoFailed && (
+          <motion.button
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.5 }}
+            onClick={toggleMute}
+            className="glass-panel-strong text-white p-3 rounded-full hover:scale-110 transition-transform focus-ring-cinema"
+            aria-label={muted ? "Unmute background video" : "Mute background video"}
+            aria-pressed={!muted}
+            title={muted ? "Unmute video" : "Mute video"}
+          >
+            {muted ? (
+              <VolumeX className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
+            ) : (
+              <Volume2 className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
+            )}
+          </motion.button>
+        )}
+        <AmbientSoundscape />
+      </div>
 
       {/* Scroll indicator */}
       <motion.div

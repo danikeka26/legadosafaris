@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Heart, Globe, Shield, Users, Award, Leaf } from "lucide-react";
 import { useLocale } from "@/hooks/useLocale";
 import RevealOnScroll from "@/components/cinema/RevealOnScroll";
+import aboutHero from "@/assets/route-hero-about.jpg";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
@@ -38,8 +39,8 @@ function AboutPage() {
       {/* Cinematic hero */}
       <section className="relative cinema-section pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-45 animate-slow-zoom"
-          style={{ backgroundImage: "url(https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1920&q=80)" }}
+          className="absolute inset-0 bg-cover bg-center opacity-55 animate-slow-zoom"
+          style={{ backgroundImage: `url(${aboutHero})` }}
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-cinema-overlay" aria-hidden="true" />

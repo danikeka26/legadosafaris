@@ -1,14 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin, ArrowUpRight } from "lucide-react";
 import RevealOnScroll from "@/components/cinema/RevealOnScroll";
+import destinationsHero from "@/assets/route-hero-destinations.jpg";
+import kilimanjaroImg from "@/assets/destination-kilimanjaro.jpg";
 
 const allDestinations = [
-  { name: "Serengeti National Park", slug: "serengeti-national-park", image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1200&h=900&q=85&fit=crop", desc: "Witness the Great Migration — over 1.5 million wildebeest crossing endless plains. Home to the Big Five and spectacular sunsets.", category: "National Park", highlights: ["Great Migration", "Big Five", "Hot Air Balloons"] },
-  { name: "Ngorongoro Crater", slug: "ngorongoro-crater", image: "https://images.unsplash.com/photo-1741850820302-64d2d4b9370e?w=1200&h=900&q=85&fit=crop", desc: "The world's largest intact volcanic caldera, teeming with wildlife. A UNESCO World Heritage Site with breathtaking scenery.", category: "Conservation Area", highlights: ["UNESCO Site", "Crater Floor Safari", "Maasai Culture"] },
-  { name: "Mount Kilimanjaro", slug: "mount-kilimanjaro", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=900&q=85&fit=crop", desc: "Africa's highest peak at 5,895m. Multiple routes through rainforest, moorland, and alpine desert to the snow-capped summit.", category: "Mountain", highlights: ["Summit Trek", "5 Climate Zones", "Roof of Africa"] },
-  { name: "Zanzibar Archipelago", slug: "zanzibar-archipelago", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=900&q=85&fit=crop", desc: "Tropical paradise with crystal waters, white sand beaches, historic Stone Town, and aromatic spice plantations.", category: "Island", highlights: ["Stone Town", "Spice Tours", "Diving & Snorkeling"] },
-  { name: "Tarangire National Park", slug: "tarangire-national-park", image: "https://images.unsplash.com/photo-1700221824708-012001e5ccb8?w=1200&h=900&q=85&fit=crop", desc: "Famous for ancient baobab trees and large elephant herds. Less crowded than Serengeti with equally stunning wildlife.", category: "National Park", highlights: ["Elephant Herds", "Baobab Trees", "Bird Watching"] },
-  { name: "Lake Manyara National Park", slug: "lake-manyara-national-park", image: "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=1200&h=900&q=85&fit=crop", desc: "Compact park known for tree-climbing lions, flamingo-filled lakes, and lush groundwater forests.", category: "National Park", highlights: ["Tree-climbing Lions", "Flamingos", "Night Safari"] },
+  { name: "Serengeti National Park", slug: "serengeti-national-park", image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1600&h=1200&q=85&fit=crop", desc: "Witness the Great Migration — over 1.5 million wildebeest crossing endless plains. Home to the Big Five and spectacular sunsets.", category: "National Park", highlights: ["Great Migration", "Big Five", "Hot Air Balloons"] },
+  { name: "Ngorongoro Crater", slug: "ngorongoro-crater", image: "https://images.unsplash.com/photo-1741850820302-64d2d4b9370e?w=1600&h=1200&q=85&fit=crop", desc: "The world's largest intact volcanic caldera, teeming with wildlife. A UNESCO World Heritage Site with breathtaking scenery.", category: "Conservation Area", highlights: ["UNESCO Site", "Crater Floor Safari", "Maasai Culture"] },
+  { name: "Mount Kilimanjaro", slug: "mount-kilimanjaro", image: kilimanjaroImg, desc: "Africa's highest peak at 5,895m. Multiple routes through rainforest, moorland, and alpine desert to the snow-capped summit.", category: "Mountain", highlights: ["Summit Trek", "5 Climate Zones", "Roof of Africa"] },
+  { name: "Zanzibar Archipelago", slug: "zanzibar-archipelago", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&h=1200&q=85&fit=crop", desc: "Tropical paradise with crystal waters, white sand beaches, historic Stone Town, and aromatic spice plantations.", category: "Island", highlights: ["Stone Town", "Spice Tours", "Diving & Snorkeling"] },
+  { name: "Tarangire National Park", slug: "tarangire-national-park", image: "https://images.unsplash.com/photo-1700221824708-012001e5ccb8?w=1600&h=1200&q=85&fit=crop", desc: "Famous for ancient baobab trees and large elephant herds. Less crowded than Serengeti with equally stunning wildlife.", category: "National Park", highlights: ["Elephant Herds", "Baobab Trees", "Bird Watching"] },
+  { name: "Lake Manyara National Park", slug: "lake-manyara-national-park", image: "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=1600&h=1200&q=85&fit=crop", desc: "Compact park known for tree-climbing lions, flamingo-filled lakes, and lush groundwater forests.", category: "National Park", highlights: ["Tree-climbing Lions", "Flamingos", "Night Safari"] },
 ];
 
 export const Route = createFileRoute("/destinations/")({
@@ -29,8 +31,8 @@ function DestinationsPage() {
       {/* Hero */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-40 animate-slow-zoom"
-          style={{ backgroundImage: "url(https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1920&q=80)" }}
+          className="absolute inset-0 bg-cover bg-center opacity-55 animate-slow-zoom"
+          style={{ backgroundImage: `url(${destinationsHero})` }}
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-cinema-overlay" aria-hidden="true" />
@@ -64,15 +66,17 @@ function DestinationsPage() {
                   className="group block relative overflow-hidden rounded-3xl glass-panel glow-hover focus-ring-cinema h-full"
                   aria-label={`Explore ${d.name}`}
                 >
-                  <div className={`relative overflow-hidden ${i === 0 ? "aspect-[4/3] lg:aspect-[16/11]" : "aspect-[4/5]"}`}>
+                  <div className={`relative overflow-hidden bg-cinema-bg ${i === 0 ? "aspect-[4/3] lg:aspect-[16/11]" : "aspect-[4/5]"}`}>
                     <img
                       src={d.image}
                       alt={`${d.name} — ${d.category} in Tanzania`}
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
                       loading="lazy"
+                      decoding="async"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).src = destinationsHero; }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
 
                     <div className="absolute top-4 left-4 glass-panel-strong text-cinema-gold text-[10px] uppercase tracking-[0.25em] px-3 py-1.5 rounded-full font-semibold">
                       {d.category}

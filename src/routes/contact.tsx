@@ -5,6 +5,7 @@ import { MapPin, Phone, Mail, Clock, Send, CheckCircle, AlertCircle } from "luci
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/hooks/useLocale";
 import RevealOnScroll from "@/components/cinema/RevealOnScroll";
+import contactHero from "@/assets/route-hero-contact.jpg";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -49,8 +50,8 @@ function ContactPage() {
       {/* Cinematic hero */}
       <section className="relative cinema-section pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-45 animate-slow-zoom"
-          style={{ backgroundImage: "url(https://images.unsplash.com/photo-1504214208698-ea1916a2195a?w=1920&q=80)" }}
+          className="absolute inset-0 bg-cover bg-center opacity-55 animate-slow-zoom"
+          style={{ backgroundImage: `url(${contactHero})` }}
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-cinema-overlay" aria-hidden="true" />
